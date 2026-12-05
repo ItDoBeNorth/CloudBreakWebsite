@@ -1,0 +1,12 @@
+FILES FOR THIS FOLDER (assets/cards/environment/)
+
+Save a file here with one of these exact names and it replaces its
+PLACEHOLDER box on the site. Names are case-sensitive.
+Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
+
+  card.png              The Environment card art (inside the frame) · portrait ~600×760
+  01-reference.png      Step 1: Reference · 1600 × 1000
+  02-blockout.png       Step 2: Blockout · 1600 × 900
+  03-paintover.png      Step 3: Paintover · 1600 × 900
+  04-lighting.mp4       Step 4: Lighting test · 1280 × 720 · .mp4
+  final.mp4             Final: Flythrough · 1920 × 1080 · .mp4

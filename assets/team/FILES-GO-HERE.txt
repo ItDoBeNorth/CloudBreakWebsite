@@ -1,0 +1,10 @@
+FILES FOR THIS FOLDER (assets/team/)
+
+Save a file here with one of these exact names and it replaces its
+PLACEHOLDER box on the site. Names are case-sensitive.
+Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
+
+  member-1.png          Team member 1 photo/portrait · square ~800×800
+  member-2.png          Team member 2 photo/portrait · square ~800×800
+  member-3.png          Team member 3 photo/portrait · square ~800×800
+  member-4.png          Team member 4 photo/portrait · square ~800×800

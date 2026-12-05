@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Art · CloudBreak</title>
+  <meta name="description" content="Character, world and item cards, and the process behind each one.">
+  <meta property="og:title" content="Art · CloudBreak">
+  <meta property="og:description" content="Character, world and item cards, and the process behind each one.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-art">
+
+  <!-- Top navigation: same on every page -->
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__side nav__side--left">
+        <a href="concept.html">Concept</a>
+        <a href="art.html" aria-current="page">Art</a>
+        <a href="music.html">Music</a>
+      </div>
+      <a class="nav__brand" href="index.html" aria-label="CloudBreak home">
+        <span class="nav__brand-text">CloudBreak</span>
+        <span class="nav__brand-mark" aria-hidden="true"><i></i></span>
+      </a>
+      <div class="nav__side nav__side--right">
+        <a href="team.html">Team</a>
+        <a href="play.html" class="nav__play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play now</a>
+        <button class="nav__playlist" type="button" data-playlist aria-expanded="false" aria-controls="mini-panel"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Playlist</button>
+      </div>
+      <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="concept.html">Concept</a><a href="art.html">Art</a><a href="music.html">Music</a><a href="team.html">Team</a><a href="play.html">Play now</a>
+    <div class="mobile-menu__socials" data-mobile-socials></div>
+  </div>
+
+  <!-- CARD DECK: edit ART_CARDS in js/content.js -->
+  <section class="deck-section">
+    <div class="clouds" data-clouds="7"></div>
+    <div class="wrap">
+      <div class="deck-head">
+        <h1 class="page-head__title title-glow">Art <span class="num">02</span></h1>
+        <p class="page-head__intro">Flip through the cards. Each one opens up the process behind it, from first sketch to final piece.</p>
+      </div>
+
+      <div class="deck" data-deck aria-roledescription="carousel" aria-label="Art cards">
+        <button class="deck__arrow deck__arrow--prev" type="button" data-prev aria-label="Previous card"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M15 5l-7 7 7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <div data-cards></div>
+        <button class="deck__arrow deck__arrow--next" type="button" data-next aria-label="Next card"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M9 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      </div>
+
+      <div class="deck-info">
+        <span class="deck-info__count" data-count aria-live="polite"></span>
+        <h2 class="deck-info__name ui" data-name></h2>
+        <p class="deck-info__blurb" data-blurb></p>
+        <div class="deck-dots" data-dots></div>
+        <a class="learn-btn" href="#process"><span class="ui">Learn more</span><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M12 4v15M5 12l7 7 7-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      </div>
+    </div>
+    <div class="cloudbank"></div>
+  </section>
+
+  <!-- PROCESS: the stages of the card picked above, on the purple string -->
+  <section class="board-section" id="process">
+    <div class="wrap">
+      <div class="process-head">
+        <p data-process-label></p>
+        <h2>The process</h2>
+      </div>
+      <div class="board board--process" data-process></div>
+    </div>
+  </section>
+
+  <!-- FINAL: the finished piece (image, video, YouTube or 3D model) -->
+  <section class="final" id="final">
+    <div class="wrap final__inner" data-final></div>
+  </section>
+
+  <footer class="site-footer">
+    <p class="site-footer__title title-glow">CloudBreak</p>
+    <ul class="site-footer__nav"><li><a href="concept.html">Concept</a></li><li><a href="art.html">Art</a></li><li><a href="music.html">Music</a></li><li><a href="team.html">Team</a></li><li><a href="play.html">Play now</a></li></ul>
+    <ul class="site-footer__socials" data-footer-socials></ul>
+    <small>Fonts: New Rocker, Archivo, Courier Prime and the title options (SIL Open Font License)</small>
+  </footer>
+
+  <!-- content.js = your stuff · site.js = shared · player.js = playlist player · art.js = this page -->
+  <script src="js/content.js" data-core></script>
+  <script src="js/site.js" data-core></script>
+  <script src="js/player.js" data-core></script>
+  <script src="js/art.js"></script>
+</body>
+</html>

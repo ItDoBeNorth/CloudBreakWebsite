@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Team · CloudBreak</title>
+  <meta name="description" content="The people making CloudBreak.">
+  <meta property="og:title" content="Team · CloudBreak">
+  <meta property="og:description" content="The people making CloudBreak.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-team">
+
+  <!-- Top navigation: same on every page -->
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__side nav__side--left">
+        <a href="concept.html">Concept</a>
+        <a href="art.html">Art</a>
+        <a href="music.html">Music</a>
+      </div>
+      <a class="nav__brand" href="index.html" aria-label="CloudBreak home">
+        <span class="nav__brand-text">CloudBreak</span>
+        <span class="nav__brand-mark" aria-hidden="true"><i></i></span>
+      </a>
+      <div class="nav__side nav__side--right">
+        <a href="team.html" aria-current="page">Team</a>
+        <a href="play.html" class="nav__play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play now</a>
+        <button class="nav__playlist" type="button" data-playlist aria-expanded="false" aria-controls="mini-panel"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Playlist</button>
+      </div>
+      <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="concept.html">Concept</a><a href="art.html">Art</a><a href="music.html">Music</a><a href="team.html">Team</a><a href="play.html">Play now</a>
+    <div class="mobile-menu__socials" data-mobile-socials></div>
+  </div>
+
+  <section class="page-head">
+    <div class="clouds" data-clouds="7"></div>
+    <div class="wrap">
+      <h1 class="page-head__title title-glow">Team <span class="num">04</span></h1>
+      <p class="page-head__intro" data-intro></p>
+    </div>
+    <div class="cloudbank"></div>
+  </section>
+
+  <!-- TEAM: edit TEAM in js/content.js. Photos go in assets/team/ -->
+  <section class="team-section">
+    <div class="wrap">
+      <div class="team-grid" data-team></div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p class="site-footer__title title-glow">CloudBreak</p>
+    <ul class="site-footer__nav"><li><a href="concept.html">Concept</a></li><li><a href="art.html">Art</a></li><li><a href="music.html">Music</a></li><li><a href="team.html">Team</a></li><li><a href="play.html">Play now</a></li></ul>
+    <ul class="site-footer__socials" data-footer-socials></ul>
+    <small>Fonts: New Rocker, Archivo, Courier Prime and the title options (SIL Open Font License)</small>
+  </footer>
+
+  <!-- content.js = your stuff · site.js = shared · player.js = playlist player · team.js = this page -->
+  <script src="js/content.js" data-core></script>
+  <script src="js/site.js" data-core></script>
+  <script src="js/player.js" data-core></script>
+  <script src="js/team.js"></script>
+</body>
+</html>

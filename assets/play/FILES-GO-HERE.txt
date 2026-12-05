@@ -1,0 +1,7 @@
+FILES FOR THIS FOLDER (assets/play/)
+
+Save a file here with one of these exact names and it replaces its
+PLACEHOLDER box on the site. Names are case-sensitive.
+Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
+
+  cover.png             Play Now page cover / key art · 1600×900

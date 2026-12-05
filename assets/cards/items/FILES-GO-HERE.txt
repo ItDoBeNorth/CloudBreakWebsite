@@ -1,0 +1,11 @@
+FILES FOR THIS FOLDER (assets/cards/items/)
+
+Save a file here with one of these exact names and it replaces its
+PLACEHOLDER box on the site. Names are case-sensitive.
+Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
+
+  card.png              The Items card art (inside the frame) · portrait ~600×760
+  01-sketches.png       Step 1: Sketches · 1600 × 1000
+  02-callouts.png       Step 2: Callouts · 1600 × 1000
+  03-icons.png          Step 3: Icons · 1200 × 1200
+  final.png             Final: Item sheet · 1920 × 1080

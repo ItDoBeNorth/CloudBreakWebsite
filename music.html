@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Music · CloudBreak</title>
+  <meta name="description" content="The CloudBreak soundtrack.">
+  <meta property="og:title" content="Music · CloudBreak">
+  <meta property="og:description" content="The CloudBreak soundtrack.">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="page-music">
+
+  <!-- Top navigation: same on every page -->
+  <header class="site-header" data-header>
+    <nav class="nav" aria-label="Main">
+      <div class="nav__side nav__side--left">
+        <a href="concept.html">Concept</a>
+        <a href="art.html">Art</a>
+        <a href="music.html" aria-current="page">Music</a>
+      </div>
+      <a class="nav__brand" href="index.html" aria-label="CloudBreak home">
+        <span class="nav__brand-text">CloudBreak</span>
+        <span class="nav__brand-mark" aria-hidden="true"><i></i></span>
+      </a>
+      <div class="nav__side nav__side--right">
+        <a href="team.html">Team</a>
+        <a href="play.html" class="nav__play"><svg viewBox="0 0 24 24" width="12" height="12" aria-hidden="true"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg>Play now</a>
+        <button class="nav__playlist" type="button" data-playlist aria-expanded="false" aria-controls="mini-panel"><span class="eq" aria-hidden="true"><i></i><i></i><i></i></span>Playlist</button>
+      </div>
+      <button class="nav__menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    </nav>
+  </header>
+
+  <div class="mobile-menu" id="mobile-menu" hidden>
+    <a href="index.html">Home</a>
+    <a href="concept.html">Concept</a><a href="art.html">Art</a><a href="music.html">Music</a><a href="team.html">Team</a><a href="play.html">Play now</a>
+    <div class="mobile-menu__socials" data-mobile-socials></div>
+  </div>
+
+  <section class="page-head">
+    <div class="clouds" data-clouds="7"></div>
+    <div class="wrap">
+      <h1 class="page-head__title title-glow">Music <span class="num">03</span></h1>
+      <p class="page-head__intro" data-intro></p>
+    </div>
+    <div class="cloudbank"></div>
+  </section>
+
+  <!-- PLAYLIST: edit MUSIC in js/content.js. Files go in assets/music/ -->
+  <section class="playlist-section">
+    <div class="wrap">
+      <div class="pl-top">
+        <div class="pl-cover" data-pl-cover></div>
+        <div>
+          <p class="pl-kind">Playlist</p>
+          <h2 class="pl-title" data-pl-title></h2>
+          <p class="pl-meta" data-pl-meta></p>
+          <div class="pl-actions">
+            <button class="btn-play" type="button" data-play-all aria-label="Play"><svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+            <button class="btn-icon" type="button" data-shuffle aria-pressed="false" aria-label="Shuffle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pl-body">
+        <div>
+          <div class="pl-head"><span>#</span><span>Title</span><span>Length</span></div>
+          <ol class="pl-list" data-tracklist></ol>
+        </div>
+
+        <aside class="np" data-np aria-live="polite">
+          <p class="np__label">Now playing</p>
+          <div class="np__stage">
+            <div class="np__disc" aria-hidden="true"></div>
+            <div class="np__art" data-np-art></div>
+          </div>
+          <p class="np__num" data-np-num></p>
+          <h2 class="np__title ui" data-np-title></h2>
+          <span class="np__where" data-np-where></span>
+          <p class="np__desc" data-np-desc></p>
+          <p class="np__status" data-np-status role="status"></p>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- Player bar along the bottom of the screen -->
+  <div class="player-bar" data-player>
+    <div class="pb-now">
+      <span class="pl-thumb" data-pb-thumb>♪</span>
+      <div><b data-pb-title></b><small data-pb-sub></small></div>
+    </div>
+    <div class="pb-mid">
+      <div class="pb-buttons">
+        <button type="button" data-shuffle aria-pressed="false" aria-label="Shuffle"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        <button type="button" data-prev aria-label="Previous track"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 5h2v14H6zM20 5.5v13L9.5 12z" fill="currentColor"/></svg></button>
+        <button class="pb-toggle" type="button" data-toggle aria-label="Play"><svg class="icon-play" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="icon-pause" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+        <button type="button" data-next aria-label="Next track"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5.5v13L14.5 12z" fill="currentColor"/></svg></button>
+      </div>
+      <div class="pb-seek">
+        <time data-time-now>0:00</time>
+        <input type="range" min="0" max="1000" value="0" step="1" data-seek aria-label="Position in track">
+        <time data-time-total>0:00</time>
+      </div>
+    </div>
+    <div class="pb-vol">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <input type="range" min="0" max="100" value="80" data-volume aria-label="Volume">
+    </div>
+  </div>
+
+  <footer class="site-footer">
+    <p class="site-footer__title title-glow">CloudBreak</p>
+    <ul class="site-footer__nav"><li><a href="concept.html">Concept</a></li><li><a href="art.html">Art</a></li><li><a href="music.html">Music</a></li><li><a href="team.html">Team</a></li><li><a href="play.html">Play now</a></li></ul>
+    <ul class="site-footer__socials" data-footer-socials></ul>
+    <small>Fonts: New Rocker, Archivo, Courier Prime and the title options (SIL Open Font License)</small>
+  </footer>
+
+  <!-- content.js = your stuff · site.js = shared · player.js = playlist player · music.js = this page -->
+  <script src="js/content.js" data-core></script>
+  <script src="js/site.js" data-core></script>
+  <script src="js/player.js" data-core></script>
+  <script src="js/music.js"></script>
+</body>
+</html>
