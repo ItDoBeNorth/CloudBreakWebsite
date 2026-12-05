@@ -192,7 +192,7 @@ const ART_CARDS = [
   {
     id: "vaya",
     name: "Vaya",
-    kind: "Main character",
+    kind: "Main Character",
     art: "assets/cards/vaya/card.png",
     face: "",
     blurb: "One line about Vaya.",
@@ -270,6 +270,23 @@ const ART_CARDS = [
       { title: "Icons", text: "How they look in the inventory.", placeholder: true, media: { type: "image", src: "assets/cards/items/03-icons.png", label: "Icon sheet", size: "1200 × 1200" } },
     ],
     final: { title: "Item sheet", text: "", placeholder: true, media: { type: "image", src: "assets/cards/items/final.png", label: "Final item sheet", size: "1920 × 1080" } },
+  },
+
+  {
+    id: "visuals",
+    name: "The Visuals",
+    kind: "VFX · Lighting · UI",
+    art: "assets/cards/visuals/card.png",
+    face: "",
+    blurb: "One line about the look: effects, light and interface.",
+    placeholder: true,
+    stages: [
+      { title: "VFX tests", text: "Effects you tried: clouds, wind, magic, impacts.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/01-vfx.gif", label: "VFX test gif", size: "1280 × 720 · .gif" } },
+      { title: "Lighting", text: "Time of day, mood and colour of the light.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/02-lighting.png", label: "Lighting study", size: "1600 × 900" } },
+      { title: "UI mockups", text: "Menus, HUD and icons on paper or in a mockup.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/03-ui-mockup.png", label: "UI mockup", size: "1600 × 900" } },
+      { title: "UI in motion", text: "How the interface moves and responds.", placeholder: true, media: { type: "video", src: "assets/cards/visuals/04-ui-motion.mp4", label: "UI clip", size: "1280 × 720 · .mp4" } },
+    ],
+    final: { title: "Visuals reel", text: "Effects, lighting and UI together in game.", placeholder: true, media: { type: "video", src: "assets/cards/visuals/final.mp4", label: "Final video", size: "1920 × 1080 · .mp4" } },
   },
 
   /* ---------- TEMPLATE: copy from { to }, paste above the ]; line ----------

@@ -75,7 +75,7 @@ const CB = (function () {
         '<span class="ph-tag">Placeholder</span>' +
         '<span class="ph__label">' + esc(label) + "</span>" +
         (m.size ? '<span class="ph__size">' + esc(m.size) + "</span>" : "") +
-        (where ? '<span class="ph__path">' + esc(where) + "</span>" : "") +
+        (where ? '<span class="ph__path">' + esc(where).replace(/\//g, "/<wbr>") + "</span>" : "") +
       "</div>"
     );
   }

@@ -51,6 +51,7 @@ assets/
     auphkei/
     environment/
     items/
+    visuals/
   music/           playlist cover, songs, the gif/picture for each song
   team/            team photos
   play/            Play Now cover
@@ -164,7 +165,7 @@ Delete the card's line from `items`, and any `links` pairs that use its id. A li
 
 ## Making a new art card
 
-Cards live in `ART_CARDS` in `js/content.js`. The six that are set up are **Charyx** (the dragon), **Vaya** (the main character), **The Golem**, **Auphkei** (the boss), **The Environment** and **The Items**.
+Cards live in `ART_CARDS` in `js/content.js`. The seven that are set up are **Charyx** (the dragon), **Vaya** (the main character), **The Golem**, **Auphkei** (the boss), **The Environment**, **The Items** and **The Visuals** (VFX, lighting and UI).
 
 **To add a card:**
 
@@ -444,6 +445,17 @@ card.png              The Items card art (inside the frame) · portrait ~600×76
 02-callouts.png       Step 2: Callouts · 1600 × 1000
 03-icons.png          Step 3: Icons · 1200 × 1200
 final.png             Final: Item sheet · 1920 × 1080
+```
+
+**`assets/cards/visuals/`**
+
+```
+card.png              The Visuals card art (inside the frame) · portrait ~600×760
+01-vfx.gif            Step 1: VFX tests · 1280 × 720 · .gif
+02-lighting.png       Step 2: Lighting · 1600 × 900
+03-ui-mockup.png      Step 3: UI mockups · 1600 × 900
+04-ui-motion.mp4      Step 4: UI in motion · 1280 × 720 · .mp4
+final.mp4             Final: Visuals reel · 1920 × 1080 · .mp4
 ```
 
 **`assets/music/`**
