@@ -23,7 +23,7 @@
      - Names are case-sensitive on GitHub: Card.PNG is not card.png
 
    TEXT YOU HAVEN'T WRITTEN YET
-     placeholder: true  puts a purple PLACEHOLDER tag on that entry's text.
+       puts a purple PLACEHOLDER tag on that entry's text.
      Delete that line once the words are yours.
 
    MEDIA TYPES (anywhere you see  media: { ... })
@@ -52,8 +52,8 @@ const SITE = {
 
   // "Watch trailer" button on the home page.
   // Using YouTube instead? -> trailer: { type: "youtube", id: "YOUR_ID" },
-  trailer: { type: "video", src: "assets/site/trailer.mp4", label: "Trailer", size: "1920 × 1080 · .mp4" },
-  trailerThumb: "assets/site/trailer-thumb.jpg",
+  trailer: { type: "youtube", id: "ieh9gO6PMpA", label: "Trailer" },
+  trailerThumb: "https://i.ytimg.com/vi/ieh9gO6PMpA/hqdefault.jpg",   // YouTube's own thumbnail; swap for your own image if you like
 
   // Social links: shown in the footer and the phone menu. Add/remove lines; the // ones are switched off.
   socials: [
@@ -122,14 +122,14 @@ const CONCEPT = {
       title: "The idea",
       text: "A third-person fantasy action RPG where players fight alongside a powerful dragon companion.",
       items: [
-        { id: "pitch", type: "note", title: "The pitch", text: "Titanfall 2 never got a sequel, so we made our own take on its pilot-and-titan bond: a rider and her dragon.", placeholder: true, width: 4 },
-        { id: "world", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/world.webp", label: "World concept art" }, caption: "Work in progress: the world.", placeholder: true, width: 5 },
-        { id: "mechanic", type: "note", title: "Core mechanic", text: "Fight as Vaya, call in Charyx, or take to the skies.", placeholder: true, width: 3 },
+        { id: "pitch", type: "note", title: "The pitch", text: "Titanfall 2 never got a sequel, so we made our own take on its pilot-and-titan bond: a rider and her dragon." , width: 4 },
+        { id: "world", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/world.webp", label: "World concept art" }, caption: "Work in progress: the world." , width: 5 },
+        { id: "mechanic", type: "note", title: "Core mechanic", text: "Fight as Vaya, call in Charyx, or take to the skies." , width: 3 },
         { id: "bond", type: "image", ratio: "1 / 1", media: { type: "image", src: "assets/concept/character-concepts.webp", label: "Character concepts" }, caption: "The Bond", width: 4,
           sticker: { src: "assets/concept/stickers/player-mask.png", corner: "top-left", size: 88 } },
-        { id: "question", type: "note", title: "Open question", text: "A few months to build it: what matters most?", placeholder: true, width: 3 },
-        { id: "map", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/map.webp", label: "Map / layout" }, caption: "The Cloud Temple.", placeholder: true, width: 5 },
-        { id: "bond-game", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/the-bond.webp", label: "The Bond in game" }, caption: "Vaya and Charyx in game.", placeholder: true, width: 8, start: 5, nudge: -100, tilt: -1,
+        { id: "question", type: "note", title: "Open question", text: "A few months to build it: what matters most?" , width: 3 },
+        { id: "map", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/map.webp", label: "Map / layout" }, caption: "The Cloud Temple." , width: 5 },
+        { id: "bond-game", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/the-bond.webp", label: "The Bond in game" }, caption: "Vaya and Charyx in game." , width: 8, start: 5, nudge: -100, tilt: -1,
           sticker: { src: "assets/concept/stickers/dragon-heart.png", corner: "top-right", size: 88 } },
       ],
       links: [["pitch", "world"], ["world", "mechanic"], ["mechanic", "bond"], ["bond", "question"], ["question", "map"], ["map", "bond-game"]],
@@ -141,8 +141,8 @@ const CONCEPT = {
       title: "The world",
       text: "Where it happens and who you meet.",
       items: [
-        { id: "w-world", type: "image", media: { type: "image", src: "assets/concept/world-2.png", label: "World / setting sketch", size: "1200 × 900" }, caption: "Caption for this image", placeholder: true, width: 5 },
-        { id: "w-charyx", type: "image", media: { type: "image", src: "assets/concept/charyx.png", label: "Charyx idea", size: "1000 × 1000" }, caption: "Caption for this image", placeholder: true, width: 4 },
+        { id: "w-world", type: "image", media: { type: "image", src: "assets/concept/world-2.png", label: "World / setting sketch", size: "1200 × 900" }, caption: "Caption for this image" , width: 5 },
+        { id: "w-charyx", type: "image", media: { type: "image", src: "assets/concept/charyx.png", label: "Charyx idea", size: "1000 × 1000" }, caption: "Caption for this image" , width: 4 },
       ],
       links: [["w-world", "w-charyx"]],
     },
@@ -221,20 +221,20 @@ const ART_CARDS = [
     face: "",
     blurb: "The Guardian of the Cloud Temple",
     stages: [
-      { title: "Planning", text: "Reference board exploring three directions: overgrowth nature, blocky and runic, and ancient tech.", placeholder: true, media: { type: "image", src: "assets/cards/golem/01-planning.webp", label: "Planning board" } },
-      { title: "Concept", text: "Blocky stone body, cloud swirls on the shoulders and a glowing blue core.", placeholder: true, media: { type: "image", src: "assets/cards/golem/02-concept.webp", label: "Concept sketch" } },
-      { title: "Sketch timelapse", text: "The concept drawing coming together.", placeholder: true, media: { type: "image", src: "assets/cards/golem/03-timelapse.gif", label: "Timelapse gif" } },
-      { title: "Modeling", text: "Modeled from scratch in Blender, piece by piece.", placeholder: true, media: { type: "image", src: "assets/cards/golem/04-model.webp", label: "Model" } },
-      { title: "Rigging and animation", text: "Rigged and animated so it can fight.", placeholder: true, media: { type: "image", src: "assets/cards/golem/05-rig.gif", label: "Rig gif" } },
+      { title: "Planning", text: "Reference board exploring three directions: overgrowth nature, blocky and runic, and ancient tech." , media: { type: "image", src: "assets/cards/golem/01-planning.webp", label: "Planning board" } },
+      { title: "Concept", text: "Blocky stone body, cloud swirls on the shoulders and a glowing blue core." , media: { type: "image", src: "assets/cards/golem/02-concept.webp", label: "Concept sketch" } },
+      { title: "Sketch timelapse", text: "The concept drawing coming together." , media: { type: "image", src: "assets/cards/golem/03-timelapse.gif", label: "Timelapse gif" } },
+      { title: "Modeling", text: "Modeled from scratch in Blender, piece by piece." , media: { type: "image", src: "assets/cards/golem/04-model.webp", label: "Model" } },
+      { title: "Rigging and animation", text: "Rigged and animated so it can fight." , media: { type: "image", src: "assets/cards/golem/05-rig.gif", label: "Rig gif" } },
     ],
-    final: { title: "In game", text: "The Golem in the arena.", placeholder: true, media: { type: "image", src: "assets/cards/golem/final.webp", label: "In-game shot", alt: "The Golem in game" } },
+    final: { title: "In game", text: "The Golem in the arena." , media: { type: "image", src: "assets/cards/golem/final.webp", label: "In-game shot", alt: "The Golem in game" } },
   },
 
   {
     id: "auphkei",
     name: "Auphkei",
     kind: "Boss",
-    art: "assets/cards/auphkei/card.png",
+    art: "assets/cards/auphkei/card.webp",
     face: "",
     blurb: "The Wrath of a Stolen Future",
     stages: [
@@ -249,22 +249,24 @@ const ART_CARDS = [
     id: "environment",
     name: "The Environment",
     kind: "Environment",
-    art: "assets/cards/environment/card.png",
+    art: "assets/cards/environment/card.webp",
     face: "",
     blurb: "The Start to a Greater Fantastical Realm",
     stages: [
       { title: "Cloud Temple model", media: { type: "image", src: "assets/cards/environment/01-cloud-temple.webp", label: "Cloud Temple model" } },
       { title: "Cloud Temple interior", media: { type: "image", src: "assets/cards/environment/02-temple-interior.webp", label: "Cloud Temple interior" } },
-      { title: "Village models", media: { type: "image", src: "assets/cards/environment/03-village.webp", label: "Village models" } },
+      { title: "Temple map", media: { type: "image", src: "assets/cards/environment/03-temple-map.webp", label: "Temple map" } },
+      { title: "Village models", media: { type: "image", src: "assets/cards/environment/04-village.webp", label: "Village models" } },
+      { title: "Village in game", media: { type: "image", src: "assets/cards/environment/05-village-environment.webp", label: "Village environment" } },
     ],
-    final: { title: "In game", text: "", media: { type: "image", src: "assets/cards/environment/final.png", label: "Village in game", size: "1920 × 1080" } },
+    final: { title: "In game", text: "", media: { type: "image", src: "assets/cards/environment/final.webp", label: "Environment 2" } },
   },
 
   {
     id: "items",
     name: "The Items",
     kind: "Items",
-    art: "assets/cards/items/card.png",
+    art: "assets/cards/items/card.webp",
     face: "",
     blurb: "The Trinkets of Cloudbreak",
     stages: [
@@ -279,16 +281,16 @@ const ART_CARDS = [
     id: "visuals",
     name: "The Visuals",
     kind: "VFX · Lighting · UI",
-    art: "assets/cards/visuals/card.png",
+    art: "assets/cards/visuals/card.webp",
     face: "",
     blurb: "The Creative Vision of a Magical World",
     stages: [
-      { title: "VFX tests", text: "Effects you tried: clouds, wind, magic, impacts.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/01-vfx.gif", label: "VFX test gif", size: "1280 × 720 · .gif" } },
-      { title: "Lighting", text: "Time of day, mood and colour of the light.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/02-lighting.png", label: "Lighting study", size: "1600 × 900" } },
-      { title: "UI mockups", text: "Menus, HUD and icons on paper or in a mockup.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/03-ui-mockup.png", label: "UI mockup", size: "1600 × 900" } },
-      { title: "UI in motion", text: "How the interface moves and responds.", placeholder: true, media: { type: "video", src: "assets/cards/visuals/04-ui-motion.mp4", label: "UI clip", size: "1280 × 720 · .mp4" } },
+      { title: "VFX", media: { type: "image", src: "assets/cards/visuals/01-vfx.webp", label: "VFX 1" } },
+      { title: "The Bond visuals", media: { type: "image", src: "assets/cards/visuals/02-bond-visuals.webp", label: "The Bond visuals" } },
+      { title: "VFX", media: { type: "image", src: "assets/cards/visuals/03-vfx.webp", label: "VFX 4" } },
+      { title: "Lighting", media: { type: "image", src: "assets/cards/visuals/04-lighting.webp", label: "Lighting 2" } },
     ],
-    final: { title: "Visuals reel", text: "Effects, lighting and UI together in game.", placeholder: true, media: { type: "video", src: "assets/cards/visuals/final.mp4", label: "Final video", size: "1920 × 1080 · .mp4" } },
+    final: { title: "Temple lighting", text: "", media: { type: "image", src: "assets/cards/visuals/final.webp", label: "Temple lighting" } },
   },
 
   /* ---------- TEMPLATE: copy from { to }, paste above the ]; line ----------
@@ -299,7 +301,6 @@ const ART_CARDS = [
     art: "assets/cards/new-card/card.png",
     face: "",
     blurb: "One line about this.",
-    placeholder: true,
     stages: [
       { title: "Sketch", text: "What this step was.", media: { type: "image", src: "assets/cards/new-card/01-sketch.png" } },
       { title: "Colour", text: "What this step was.", media: { type: "image", src: "assets/cards/new-card/02-colour.png" } },
@@ -349,7 +350,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/01-main-menu.mp3",
-      placeholder: true,
     },
     {
       title: "Training",
@@ -357,7 +357,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/02-training.mp3",
-      placeholder: true,
     },
     {
       title: "Battle Loop",
@@ -365,7 +364,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/03-battle-loop.mp3",
-      placeholder: true,
     },
     {
       title: "Village Combat",
@@ -373,7 +371,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/04-village-combat.mp3",
-      placeholder: true,
     },
     {
       title: "Boss Theme",
@@ -381,7 +378,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/05-boss-theme.mp3",
-      placeholder: true,
     },
     {
       title: "Auphkei Theme",
@@ -389,7 +385,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/06-auphkei-theme.mp3",
-      placeholder: true,
     },
     {
       title: "Golem Theme",
@@ -397,7 +392,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/07-golem-theme.mp3",
-      placeholder: true,
     },
     {
       title: "End Credits",
@@ -405,7 +399,6 @@ const MUSIC = {
       description: "A few sentences about this track: the moment it's for and what inspired it.",
       image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
       src: "assets/music/08-end-credits.mp3",
-      placeholder: true,
     },
   ],
 };

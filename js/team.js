@@ -12,7 +12,7 @@
     // "Lead Artist and Programmer" -> two tags
     const roles = String(m.role || "").split(/\s+and\s+/i).filter(Boolean);
     return '<article class="member">' +
-      '<span class="member__no">' + String(i + 1).padStart(2, "0") + "</span>" +
+      /* number removed */
       '<h2 class="ui">' + esc(m.name) + "</h2>" +
       (roles.length ? '<ul class="member__roles">' + roles.map((r) => "<li>" + esc(r) + "</li>").join("") + "</ul>" : "") +
       (m.bio ? "<p>" + tag(m.placeholder) + esc(m.bio) + "</p>" : "") +
