@@ -8,4 +8,4 @@ Different file type (e.g. .jpg instead of .png)? Change the path in js/content.j
   01-model.webp         Step 1: Model · 
   02-texture.webp       Step 2: Texture · 
   03-rig.webp           Step 3: Rig · 
-  final.png             Final: Auphkei in game · 1920 × 1080
+  final.webp            Final: Auphkei in game · 1920 × 1080
