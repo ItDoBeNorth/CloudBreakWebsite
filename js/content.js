@@ -57,7 +57,6 @@ const SITE = {
 
   // Social links: shown in the footer and the phone menu. Add/remove lines; the // ones are switched off.
   socials: [
-    { label: "SoundCloud", url: "https://soundcloud.com/aurora-n-656747005" },
     // { label: "itch.io",  url: "https://YOU.itch.io/cloudbreak" },
     // { label: "Discord",  url: "https://discord.gg/YOUR-INVITE" },
     // { label: "YouTube",  url: "https://youtube.com/@YOU" },
@@ -214,23 +213,6 @@ const ART_CARDS = [
   },
 
   {
-    id: "golem",
-    name: "The Golem",
-    kind: "Creature",
-    art: "assets/cards/golem/card.webp",
-    face: "",
-    blurb: "The Guardian of the Cloud Temple",
-    stages: [
-      { title: "Planning", text: "Reference board exploring three directions: overgrowth nature, blocky and runic, and ancient tech." , media: { type: "image", src: "assets/cards/golem/01-planning.webp", label: "Planning board" } },
-      { title: "Concept", text: "Blocky stone body, cloud swirls on the shoulders and a glowing blue core." , media: { type: "image", src: "assets/cards/golem/02-concept.webp", label: "Concept sketch" } },
-      { title: "Sketch timelapse", text: "The concept drawing coming together." , media: { type: "image", src: "assets/cards/golem/03-timelapse.gif", label: "Timelapse gif" } },
-      { title: "Modeling", text: "Modeled from scratch in Blender, piece by piece." , media: { type: "image", src: "assets/cards/golem/04-model.webp", label: "Model" } },
-      { title: "Rigging and animation", text: "Rigged and animated so it can fight." , media: { type: "image", src: "assets/cards/golem/05-rig.gif", label: "Rig gif" } },
-    ],
-    final: { title: "In game", text: "The Golem in the arena." , media: { type: "image", src: "assets/cards/golem/final.webp", label: "In-game shot", alt: "The Golem in game" } },
-  },
-
-  {
     id: "auphkei",
     name: "Auphkei",
     kind: "Boss",
@@ -242,7 +224,24 @@ const ART_CARDS = [
       { title: "Texture", media: { type: "image", src: "assets/cards/auphkei/02-texture.webp", label: "Textured model" } },
       { title: "Rig", media: { type: "image", src: "assets/cards/auphkei/03-rig.webp", label: "Rig" } },
     ],
-    final: { title: "Auphkei in game", text: "", media: { type: "image", src: "assets/cards/auphkei/final.png", label: "Auphkei in game", size: "1920 × 1080" } },
+    final: { title: "Auphkei in game", text: "", media: { type: "image", src: "assets/cards/auphkei/final.webp", label: "Auphkei in game", size: "1920 × 1080" } },
+  },
+
+  {
+    id: "golem",
+    name: "The Golem",
+    kind: "Creature",
+    art: "assets/cards/golem/card.webp",
+    face: "",
+    blurb: "The Guardian of the Cloud Temple",
+    stages: [
+      { title: "Planning" , media: { type: "image", src: "assets/cards/golem/01-planning.webp", label: "Planning board" } },
+      { title: "Concept" , media: { type: "image", src: "assets/cards/golem/02-concept.webp", label: "Concept sketch" } },
+      { title: "Sketch timelapse" , media: { type: "image", src: "assets/cards/golem/03-timelapse.gif", label: "Timelapse gif" } },
+      { title: "Modeling" , media: { type: "image", src: "assets/cards/golem/04-model.webp", label: "Model" } },
+      { title: "Rigging and animation" , media: { type: "image", src: "assets/cards/golem/05-rig.gif", label: "Rig gif" } },
+    ],
+    final: { title: "In game" , media: { type: "image", src: "assets/cards/golem/final.webp", label: "In-game shot", alt: "The Golem in game" } },
   },
 
   {

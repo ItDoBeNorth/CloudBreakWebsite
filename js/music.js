@@ -88,6 +88,7 @@
   const vol = $("[data-volume]");
   const paintVol = (v) => { vol.value = Math.round(v * 100); vol.style.setProperty("--p", Math.round(v * 100) + "%"); };
   const paintShuffle = (v) => $$("[data-shuffle]").forEach((b) => b.setAttribute("aria-pressed", String(v)));
+  const paintRepeat = (v) => $$("[data-repeat]").forEach((b) => CB.paintRepeat(b, v));
   const say = (msg) => { $("[data-np-status]").textContent = msg || ""; };
 
   // Listen to the engine while this page is open
@@ -98,6 +99,7 @@
   CB.onLeave(P.on("lengths", paintLengths));
   CB.onLeave(P.on("volume", paintVol));
   CB.onLeave(P.on("shuffle", paintShuffle));
+  CB.onLeave(P.on("repeat", paintRepeat));
 
   /* ---------- Controls ---------- */
   list.addEventListener("click", (e) => {
@@ -111,6 +113,7 @@
   $("[data-player] [data-prev]").addEventListener("click", () => P.prev());
   $("[data-player] [data-next]").addEventListener("click", () => P.next());
   $$("[data-shuffle]").forEach((b) => b.addEventListener("click", () => P.setShuffle(!P.shuffle)));
+  $$("[data-repeat]").forEach((b) => b.addEventListener("click", () => P.cycleRepeat()));
   seek.addEventListener("input", () => P.seek(seek.value / 1000));
   vol.addEventListener("input", () => P.setVolume(vol.value / 100));
 
@@ -121,5 +124,6 @@
   paintLengths();
   paintVol(P.volume);
   paintShuffle(P.shuffle);
+  paintRepeat(P.repeat);
   say(P.status);
 })();

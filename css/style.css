@@ -440,14 +440,17 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   position: relative;
   z-index: 2;
   margin: 0;
-  padding-top: calc(74px + 3vh);
+  padding-top: calc(74px + 8vh);
   text-align: center;
-  font-size: clamp(64px, 12.5vw, 210px);
+  /* As big as fits the screen width (the word is about 4.7em wide), since the hero may have no video */
+  font-size: clamp(64px, min(20.2vw, 50vh), 600px);
+  letter-spacing: -.02em;
+  white-space: nowrap;
   line-height: 1;
   animation: title-in 1.4s cubic-bezier(.2, .7, .2, 1) both;
 }
 
-.hero__title img { width: min(720px, 80vw); margin: 0 auto; }
+.hero__title img { width: min(1100px, 90vw); margin: 0 auto; }
 
 @keyframes title-in {
   from { opacity: 0; transform: translateY(-16px); filter: blur(8px); }
@@ -497,10 +500,10 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   position: absolute;
   z-index: 3;
   left: clamp(18px, 3vw, 54px);
-  bottom: 150px;
+  bottom: 34px;               /* bottom-left corner, below the big title */
   display: grid;
-  gap: 8px;
-  width: 250px;
+  gap: 10px;
+  width: 330px;
   padding: 8px;
   border: 0;
   border-radius: 12px;
@@ -529,14 +532,14 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   bottom: 8px;
   display: grid;
   place-items: center;
-  width: 34px;
-  height: 34px;
+  width: 46px;
+  height: 46px;
   border-radius: 50%;
   background: var(--snow);
   color: var(--ink);
 }
 
-.trailer-btn__label { padding: 0 4px 2px; font-size: 18px; }
+.trailer-btn__label { padding: 0 4px 2px; font-size: 21px; }
 
 /* ---------- Home: blurb (like Dispatch's section 02) ---------- */
 
@@ -1446,7 +1449,7 @@ kbd {
   display: grid;
   justify-items: end;
   gap: 10px;
-  width: min(340px, calc(100vw - 36px));
+  width: min(410px, calc(100vw - 36px));
   color: var(--snow);
   view-transition-name: mini-player;   /* stays put while pages change */
 }
@@ -1458,7 +1461,7 @@ kbd {
   align-items: center;
   gap: 4px;
   width: 100%;
-  padding: 8px 8px 8px 8px;
+  padding: 10px 12px 10px 10px;
   border-radius: 999px;
   background: rgba(27, 23, 53, .9);
   backdrop-filter: blur(14px);
@@ -1476,8 +1479,8 @@ kbd {
   flex: none;
   display: grid;
   place-items: center;
-  width: 46px;
-  height: 46px;
+  width: 58px;
+  height: 58px;
   border-radius: 50%;
   background:
     repeating-radial-gradient(circle, #241c3a 0 1.5px, #352a5a 2px 3px);
@@ -1497,16 +1500,16 @@ kbd {
   background: linear-gradient(150deg, var(--string), var(--rose));
   color: #fff;
 }
-.mini__label { width: 22px; height: 22px; border-radius: 50%; font-size: 11px; }
+.mini__label { width: 28px; height: 28px; border-radius: 50%; font-size: 11px; }
 .mini__label img, .mini__cover img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .mini__text { display: grid; min-width: 0; }
-.mini__text b, .mini__meta b { font-family: var(--f-ui); font-stretch: 75%; font-weight: 700; font-size: 16px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mini__text span, .mini__meta span { font-size: 12px; opacity: .72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini__text b, .mini__meta b { font-family: var(--f-ui); font-stretch: 75%; font-weight: 700; font-size: 19px; text-transform: uppercase; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mini__text span, .mini__meta span { font-size: 13px; opacity: .72; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-.mini__toggle { width: 40px; height: 40px; border-radius: 50% !important; background: var(--snow) !important; color: var(--ink) !important; }
+.mini__toggle { width: 50px; height: 50px; border-radius: 50% !important; background: var(--snow) !important; color: var(--ink) !important; }
 .mini__toggle:hover, .mini__big:hover { transform: scale(1.06); }
-.mini__skip, .mini__chev { width: 34px; height: 34px; opacity: .8; }
+.mini__skip, .mini__chev { width: 40px; height: 40px; opacity: .8; }
 .mini__skip:hover, .mini__chev:hover { opacity: 1; }
 .mini__chev svg { transition: transform .25s ease; }
 .mini.is-open .mini__chev svg { transform: rotate(180deg); }
@@ -1717,7 +1720,7 @@ kbd {
   .mini__vol { display: none; }
 
   .hero__title { padding-top: 120px; }
-  .trailer-btn { left: 50%; bottom: 190px; transform: translateX(-50%); width: 220px; }
+  .trailer-btn { left: 50%; bottom: 190px; transform: translateX(-50%); width: 270px; }
   .learn-more { bottom: 92px; }
   .trailer-btn:hover { transform: translateX(-50%) translateY(-3px); }
   .hero__ph { top: 40%; width: 80%; }
@@ -1767,3 +1770,18 @@ kbd {
   .cloud { display: none; }
   .marquee__track { animation: none; }
 }
+
+/* Loop button: lit when looping; a small "1" when looping one song */
+[data-repeat], [data-m-repeat] { position: relative; }
+[data-repeat-mode="one"]::after {
+  content: "1";
+  position: absolute;
+  top: 2px;
+  right: 0;
+  font: 700 9px/1 var(--f-ui, sans-serif);
+  color: currentColor;
+}
+
+/* Bigger icons in the corner player bar and trailer button */
+.mini__bar svg { width: 22px; height: 22px; }
+.trailer-btn__play svg { width: 22px; height: 22px; }

@@ -21,6 +21,7 @@ const CB = (function () {
     link: '<svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M14 5h5v5M19 5l-8 8M18 14v4a1 1 0 0 1-1 1H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     prev: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 5h2v14H6zM20 5.5v13L9.5 12z" fill="currentColor"/></svg>',
     next: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M16 5h2v14h-2zM4 5.5v13L14.5 12z" fill="currentColor"/></svg>',
+    repeat: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M17 3l3 3-3 3M4 11V9a3 3 0 0 1 3-3h13M7 21l-3-3 3-3M20 13v2a3 3 0 0 1-3 3H4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     shuffle: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 7h3c4 0 6 10 10 10h3M4 17h3c1.6 0 2.8-1.6 3.9-3.6M14 9.6C15 8 16 7 17 7h3M17 4l3 3-3 3M17 14l3 3-3 3" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',
     volume: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
     chevron: '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M7 14l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>',
@@ -60,6 +61,14 @@ const CB = (function () {
   /* ---------- Placeholders ----------
      tag(true) = the purple PLACEHOLDER tag for unwritten text.
      placeholder(m) = the striped box shown where a file will go. */
+  // Paints a loop button for its mode: all / one / off
+  function paintRepeat(btn, mode) {
+    if (!btn) return;
+    btn.dataset.repeatMode = mode;
+    btn.setAttribute("aria-pressed", String(mode !== "off"));
+    btn.setAttribute("aria-label", mode === "one" ? "Loop: this song" : mode === "all" ? "Loop: whole playlist" : "Loop: off");
+    btn.title = btn.getAttribute("aria-label");
+  }
   const tag = (on) => (on ? '<span class="ph-tag">Placeholder</span>' : "");
   const DEFAULT_LABEL = { video: "Video", youtube: "YouTube video", model: "3D model", sketchfab: "Sketchfab model" };
 
@@ -483,5 +492,5 @@ const CB = (function () {
 
   initPage();
 
-  return { esc, ICON, tag, placeholder, img, media, hasMedia, viewer, liveStrings, tilt, on, onLeave, reduceMotion, finePointer, site };
+  return { esc, ICON, paintRepeat, tag, placeholder, img, media, hasMedia, viewer, liveStrings, tilt, on, onLeave, reduceMotion, finePointer, site };
 })();

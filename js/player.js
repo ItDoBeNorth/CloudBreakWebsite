@@ -35,6 +35,9 @@ CB.player = (function () {
   /* ---------- State ---------- */
   let current = 0, loaded = -1, source = null, playing = false;
   let time = 0, duration = 0, volume = 0.8, shuffle = false, status = "";
+  // Loop: "all" = start the playlist again after the last song, "one" = repeat the current song, "off" = stop at the end
+  const LOOPS = ["all", "one", "off"];
+  let repeat = LOOPS.includes(playlist.loop) ? playlist.loop : "all";
   let pausedFor = null;   // set when a video paused the music, so it can carry on after
   const lengths = tracks.map((t) => parseLen(t.length));
 
@@ -44,12 +47,13 @@ CB.player = (function () {
   if (saved.i >= 0 && saved.i < tracks.length) current = saved.i;
   if (typeof saved.vol === "number") volume = saved.vol;
   if (typeof saved.shuffle === "boolean") shuffle = saved.shuffle;
+  if (LOOPS.includes(saved.repeat)) repeat = saved.repeat;
   let lastSave = 0;
   function save(force) {
     const now = Date.now();
     if (!force && now - lastSave < 1500) return;
     lastSave = now;
-    try { sessionStorage.setItem("cb-player", JSON.stringify({ i: current, t: time, playing, vol: volume, shuffle })); } catch (e) { /* ignore */ }
+    try { sessionStorage.setItem("cb-player", JSON.stringify({ i: current, t: time, playing, vol: volume, shuffle, repeat })); } catch (e) { /* ignore */ }
   }
   window.addEventListener("pagehide", () => save(true));
 
@@ -192,12 +196,17 @@ CB.player = (function () {
   function toggle() { if (playing) pause(); else play(); }
 
   function step(dir, auto) {
+    if (auto && repeat === "one") {                     // loop this song
+      if (source === "file") { audio.currentTime = 0; audio.play().catch(() => {}); }
+      else if (source === "sc" && sc) { sc.seekTo(0); sc.play(); }
+      return;
+    }
     if (shuffle && tracks.length > 1) {
       let n;
       do { n = Math.floor(Math.random() * tracks.length); } while (n === current);
       return play(n);
     }
-    if (auto && dir > 0 && current === tracks.length - 1) { select(0); return; }   // stop at the end of the list
+    if (auto && dir > 0 && current === tracks.length - 1 && repeat === "off") { select(0); return; }   // loop off: stop at the end
     play(current + dir);
   }
   function next(auto) { step(1, auto === true); }
@@ -217,6 +226,9 @@ CB.player = (function () {
     save(true);
   }
   function setShuffle(v) { shuffle = !!v; emit("shuffle", shuffle); save(true); }
+  function setRepeat(v) { repeat = LOOPS.includes(v) ? v : "all"; emit("repeat", repeat); save(true); }
+  // One click moves through: loop playlist -> loop song -> off
+  function cycleRepeat() { setRepeat(LOOPS[(LOOPS.indexOf(repeat) + 1) % LOOPS.length]); }
 
   /* ---------- Pause while a video with sound plays ---------- */
   const holdFor = (who) => { if (playing) { stopAll(); pausedFor = who; } };
@@ -246,13 +258,14 @@ CB.player = (function () {
   }
 
   const api = {
-    tracks, playlist, lengths, fmt, on, select, play, pause, toggle, next: () => next(false), prev, seek, setVolume, setShuffle,
+    tracks, playlist, lengths, fmt, on, select, play, pause, toggle, next: () => next(false), prev, seek, setVolume, setShuffle, setRepeat, cycleRepeat,
     get current() { return current; },
     get playing() { return playing; },
     get time() { return time; },
     get duration() { return duration; },
     get volume() { return volume; },
     get shuffle() { return shuffle; },
+    get repeat() { return repeat; },
     get status() { return status; },
   };
 
@@ -278,6 +291,7 @@ CB.player = (function () {
         '<button type="button" data-m-prev aria-label="Previous track">' + ICON.prev + "</button>" +
         '<button class="mini__big" type="button" data-m-toggle aria-label="Play">' + ICON.play + ICON.pause + "</button>" +
         '<button type="button" data-m-next aria-label="Next track">' + ICON.next + "</button>" +
+        '<button type="button" data-m-repeat data-repeat-mode="all" aria-pressed="true" aria-label="Loop">' + ICON.repeat + "</button>" +
         '<label class="mini__vol">' + ICON.volume + '<input type="range" min="0" max="100" data-m-vol aria-label="Volume"></label>' +
       "</div>" +
       '<p class="mini__status" data-m-status role="status"></p>' +
@@ -334,6 +348,7 @@ CB.player = (function () {
   const showLengths = () => tracks.forEach((t, i) => { const el = $m('[data-m-len="' + i + '"]'); if (el && lengths[i]) el.textContent = fmt(lengths[i]); });
   const showVol = (v) => { const el = $m("[data-m-vol]"); el.value = Math.round(v * 100); el.style.setProperty("--p", Math.round(v * 100) + "%"); };
   const showShuffle = (v) => $m("[data-m-shuffle]").setAttribute("aria-pressed", String(v));
+  const showRepeat = (v) => CB.paintRepeat($m("[data-m-repeat]"), v);
 
   on("track", showTrack);
   on("state", showState);
@@ -342,6 +357,7 @@ CB.player = (function () {
   on("lengths", showLengths);
   on("volume", showVol);
   on("shuffle", showShuffle);
+  on("repeat", showRepeat);
 
   function setOpen(open) {
     panel.hidden = !open;
@@ -358,6 +374,7 @@ CB.player = (function () {
     if (t("[data-m-next]")) return api.next();
     if (t("[data-m-prev]")) return prev();
     if (t("[data-m-shuffle]")) return setShuffle(!shuffle);
+    if (t("[data-m-repeat]")) return cycleRepeat();
     if (t(".mini__more")) return setOpen(false);
     const row = t(".mini__row");
     if (row) { const i = +row.dataset.i; if (i === current && loaded === current) toggle(); else play(i); }
@@ -387,6 +404,7 @@ CB.player = (function () {
   showTime({ time, duration, rel: duration ? time / duration : 0 });
   showVol(volume);
   showShuffle(shuffle);
+  showRepeat(repeat);
 
   return api;
 })();

@@ -353,7 +353,7 @@ Open the live link and go through this list:
 - **When changes show up:** every commit republishes the site in about a minute. Hard-refresh if you still see the old version.
 - **Big files:** GitHub's website takes files up to **25 MB**. For bigger files, up to 100 MB, use [GitHub Desktop](https://desktop.github.com). Better still, put long videos on YouTube.
 
-> **After uploading changes, the live site still looks old?** Browsers keep copies of the site's files for a few minutes. Hard-refresh (Ctrl + F5 on Windows, Cmd + Shift + R on Mac) or open the page in a private window. The HTML pages ask for `style.css?v=14`, `content.js?v=14` and so on. If you edit those files and want everyone to get the new copy straight away, raise that number by one in all six HTML pages.
+> **After uploading changes, the live site still looks old?** Browsers keep copies of the site's files for a few minutes. Hard-refresh (Ctrl + F5 on Windows, Cmd + Shift + R on Mac) or open the page in a private window. The HTML pages ask for `style.css?v=16`, `content.js?v=16` and so on. If you edit those files and want everyone to get the new copy straight away, raise that number by one in all six HTML pages.
 
 ### 6. Letting other people edit
 
