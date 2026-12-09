@@ -4,8 +4,10 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              The Golem card art (inside the frame) · portrait ~600×760
-  01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-  02-sketch.png         Step 2: Sketch · 1200 × 1200
-  03-materials.png      Step 3: Materials · 1200 × 1200
-  final.glb             Final: Final model · .glb file
+  card.webp             The Golem card art (inside the frame) · portrait ~600×760
+  01-planning.webp      Step 1: Planning · 
+  02-concept.webp       Step 2: Concept · 
+  03-timelapse.gif      Step 3: Sketch timelapse · 
+  04-model.webp         Step 4: Modeling · 
+  05-rig.gif            Step 5: Rigging and animation · 
+  final.webp            Final: In game · 

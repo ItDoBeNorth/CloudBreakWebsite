@@ -1,5 +1,5 @@
 /* =====================================================================
-   CloudBreak — shared behaviour for every page
+   Cloudbreak — shared behaviour for every page
    nav · title font preview · clouds · placeholders · media (images,
    video, YouTube, 3D) · full-size viewer · purple string · page switching
    You don't need to edit this to add content: use js/content.js.

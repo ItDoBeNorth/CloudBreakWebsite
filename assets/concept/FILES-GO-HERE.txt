@@ -4,8 +4,7 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  mood.png              Concept board "The idea": Mood board · 1200 × 900
-  inspiration.png       Concept board "The idea": Inspiration / reference · 1400 × 900
-  world.png             Concept board "The world": World / setting sketch · 1200 × 900
-  charyx.png            Concept board "The world": Charyx idea · 1000 × 1000
-  map.png               Concept board "The world": Map or layout sketch · 1400 × 900
+  world.webp            Concept board "The idea": World concept art · 
+  vaya.png              Concept board "The idea": Vaya · 1000 × 1000
+  map.png               Concept board "The idea": Map or layout sketch · 1400 × 900
+  auphkei.png           Concept board "The idea": Auphkei · 1000 × 1000

@@ -1,6 +1,6 @@
-# CloudBreak website
+# Cloudbreak website
 
-The website for **CloudBreak**. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is and anyone can edit it.
+The website for **Cloudbreak**. It's plain HTML, CSS and JavaScript with no build step, so it runs on GitHub Pages as it is and anyone can edit it.
 
 - [The short version](#the-short-version)
 - [Pages](#pages)
@@ -9,6 +9,7 @@ The website for **CloudBreak**. It's plain HTML, CSS and JavaScript with no buil
 - [Making a new art card](#making-a-new-art-card)
 - [Music: the playlist and the corner player](#music-the-playlist-and-the-corner-player)
 - [Team and Play Now](#team-and-play-now)
+- [Switching things off for now](#switching-things-off-for-now)
 - [Title font](#title-font)
 - [Colours and look](#colours-and-look)
 - [Where the code lives](#where-the-code-lives)
@@ -36,7 +37,7 @@ The website for **CloudBreak**. It's plain HTML, CSS and JavaScript with no buil
 | Team | `team.html` | Team member cards | `TEAM` |
 | Play now | `play.html` | itch.io button, optional itch widget, build notes, controls | `PLAY` |
 
-The nav is the same on every page and centered on the title: **Concept · Art · Music — CloudBreak — Team · Play now · Playlist**. **Playlist** opens the corner music player. Social links are in the footer and the phone menu. On phones the nav turns into a ☰ menu.
+The nav is the same on every page and centered on the title: **Concept · Art · Music — Cloudbreak — Team · Play now · Playlist**. **Playlist** opens the corner music player. Social links are in the footer and the phone menu. On phones the nav turns into a ☰ menu.
 
 ## Adding art, gifs, videos and music
 
@@ -53,7 +54,6 @@ assets/
     items/
     visuals/
   music/           playlist cover, songs, the gif/picture for each song
-  team/            team photos
   play/            Play Now cover
   fonts/           fonts (leave these)
 ```
@@ -200,9 +200,9 @@ If someone refreshes the page, the player remembers the song and where it was. S
 
 **Files** go in `assets/music/`:
 
-- **`cover.png`:** the square playlist cover.
-- **`02.mp3`, `03.mp3`…:** the songs. Lengths fill in by themselves.
-- **`01-art.gif`, `02-art.gif`…:** the gif or picture for each song.
+- **`cover.webp`:** the playlist picture.
+- **`01-main-menu.mp3` … `08-end-credits.mp3`:** the eight songs, in playlist order. Lengths fill in by themselves.
+- **Per-song gifs (optional):** every song shows the playlist picture for now. To give one its own, save e.g. `assets/music/01-art.gif` and change that track's `image` src.
 
 Each track plays from one of these:
 
@@ -212,21 +212,39 @@ soundcloud: "https://soundcloud.com/you/track-name"              // a SoundCloud
 soundcloud: "https://soundcloud.com/you/sets/playlist", index: 2 // 3rd song of a playlist (count from 0)
 ```
 
-Track 1 is already set to play the first song of your "Testing" playlist on SoundCloud.
-
-**To add a track,** copy one `{ … },` block in `tracks`, paste it at the end and bump the numbers (`06.mp3`, `06-art.gif`). It shows up in both the corner player and the Music page.
+**To add a track,** save the mp3 as `assets/music/09-name.mp3`, copy one `{ … },` block in `tracks`, paste it at the end and change the title and `src`. It shows up in both the corner player and the Music page.
 
 ## Team and Play Now
 
 **Team (`TEAM`):**
-- **What to add:** one `{ … },` block per person, with name, role, bio, photo and links.
-- **Photos:** square, saved in `assets/team/`.
-- **Adding someone:** copy a block and add a new photo path.
+- **What to add:** one `{ … },` block per person, with name, role and links. A `bio: "…"` line is optional.
+- **Roles:** separate them with " and " (`"VFX and Art and Music"`) and each becomes its own tag.
+- **Links:** any label works (`LinkedIn`, `itch.io`, `ArtStation`, `Portfolio`…).
+- **"Built with":** the list of tools under the cards is `tools` in the same block.
+- **Adding someone:** copy a block and change it.
 
 **Play Now (`PLAY`):**
-- **The main button:** paste your itch.io page link into `itchUrl` and it switches on.
+- **The main button:** links to `itchUrl` (set to https://itdobenorth.itch.io/cloudbreak).
+- **The poster:** `assets/play/poster.webp`. Click it on the page to see it full size.
 - **itch.io widget (optional):** on itch go to *Edit game → Distribute → Embed game*, copy the number in the embed link and put it in `itchEmbedId`.
 - **Everything else:** the build notes, controls, platforms and version are all plain lists in the same block.
+
+## Switching things off for now
+
+Anything in `js/content.js` can be hidden without deleting it by wrapping it in a comment:
+
+```js
+/* ---------- SWITCHED OFF FOR NOW ----------
+{ id: "something", ... },
+---------- end ---------- */
+```
+
+To bring it back, delete the `/*` line and the `*/` line. A single line can be switched off with `//` at the start.
+
+**Switched off right now:**
+- **Concept:** the "The world" board.
+- **Music:** song descriptions (`showDescriptions: false` in `MUSIC`; set it to `true` to show them).
+- **Play now:** the controls table (replaced by the "Controller support and keyboard & mouse" line), and the version and platform tags.
 
 ## Title font
 
@@ -360,7 +378,7 @@ Double-clicking `index.html` also opens the site. In that mode, though, each pag
 
 ## Checklist: every file the site is waiting for
 
-Save a file with one of these names into its folder and it replaces that placeholder.
+Save a file with one of these names into its folder and it replaces that placeholder. (The music, the poster and the Golem card are all in already.)
 
 **`assets/site/`**
 
@@ -376,11 +394,10 @@ home-card-2.png       Tilted card 2 on the home page · 600 × 840
 **`assets/concept/`**
 
 ```
-mood.png              Concept board "The idea": Mood board · 1200 × 900
-inspiration.png       Concept board "The idea": Inspiration / reference · 1400 × 900
-world.png             Concept board "The world": World / setting sketch · 1200 × 900
-charyx.png            Concept board "The world": Charyx idea · 1000 × 1000
-map.png               Concept board "The world": Map or layout sketch · 1400 × 900
+world.webp            Concept board "The idea": World concept art · 
+vaya.png              Concept board "The idea": Vaya · 1000 × 1000
+map.png               Concept board "The idea": Map or layout sketch · 1400 × 900
+auphkei.png           Concept board "The idea": Auphkei · 1000 × 1000
 ```
 
 **`assets/cards/charyx/`**
@@ -402,16 +419,6 @@ card.png              Vaya card art (inside the frame) · portrait ~600×760
 02-sketch.png         Step 2: Sketch · 1200 × 1200
 03-turnaround.gif     Step 3: Turnaround · 1000 × 1000 · .gif
 04-colour.png         Step 4: Colour · 1200 × 1200
-final.glb             Final: Final model · .glb file
-```
-
-**`assets/cards/golem/`**
-
-```
-card.png              The Golem card art (inside the frame) · portrait ~600×760
-01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-02-sketch.png         Step 2: Sketch · 1200 × 1200
-03-materials.png      Step 3: Materials · 1200 × 1200
 final.glb             Final: Final model · .glb file
 ```
 
@@ -456,35 +463,5 @@ card.png              The Visuals card art (inside the frame) · portrait ~600×
 03-ui-mockup.png      Step 3: UI mockups · 1600 × 900
 04-ui-motion.mp4      Step 4: UI in motion · 1280 × 720 · .mp4
 final.mp4             Final: Visuals reel · 1920 × 1080 · .mp4
-```
-
-**`assets/music/`**
-
-```
-cover.png             Playlist cover · square ~1000×1000
-01-art.gif            Track 1 gif or picture (shown while it plays) · square
-02.mp3                Track 2 audio (.mp3)
-02-art.gif            Track 2 gif or picture (shown while it plays) · square
-03.mp3                Track 3 audio (.mp3)
-03-art.gif            Track 3 gif or picture (shown while it plays) · square
-04.mp3                Track 4 audio (.mp3)
-04-art.gif            Track 4 gif or picture (shown while it plays) · square
-05.mp3                Track 5 audio (.mp3)
-05-art.gif            Track 5 gif or picture (shown while it plays) · square
-```
-
-**`assets/team/`**
-
-```
-member-1.png          Team member 1 photo/portrait · square ~800×800
-member-2.png          Team member 2 photo/portrait · square ~800×800
-member-3.png          Team member 3 photo/portrait · square ~800×800
-member-4.png          Team member 4 photo/portrait · square ~800×800
-```
-
-**`assets/play/`**
-
-```
-cover.png             Play Now page cover / key art · 1600×900
 ```
 

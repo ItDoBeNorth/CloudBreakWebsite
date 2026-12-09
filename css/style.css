@@ -1,5 +1,5 @@
 /* =====================================================================
-   CloudBreak — styles
+   Cloudbreak — styles
    Colours, fonts and sizes are set once in :root. Change them there.
    ===================================================================== */
 
@@ -1273,35 +1273,51 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 }
 
 .team-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
   gap: 28px;
 }
 
 .member {
   position: relative;
-  padding: 14px 14px 20px;
+  flex: 0 1 340px;
+  padding: 26px 24px 24px;
   border-radius: 18px;
   background: var(--paper);
   box-shadow: 0 1px 0 rgba(34, 26, 54, .06), 0 24px 40px -24px rgba(34, 26, 54, .6);
   transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
   transition: transform .5s cubic-bezier(.2, .7, .2, 1);
 }
+.member::before {               /* purple bar along the top, like a card header */
+  content: "";
+  position: absolute;
+  left: 24px;
+  right: 24px;
+  top: 0;
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+  background: linear-gradient(90deg, var(--string), var(--rose));
+}
 .member.is-hovered { transition-duration: .1s; }
 
-.member__photo { position: relative; aspect-ratio: 1; border-radius: 12px; overflow: hidden; background: #eee; }
-.member__photo img { width: 100%; height: 100%; object-fit: cover; }
-.member__no { position: absolute; top: 22px; right: 24px; z-index: 2; font-family: var(--f-ui); font-weight: 700; font-size: 14px; color: var(--ink); background: rgba(255, 250, 247, .85); padding: 2px 8px; border-radius: 999px; }
+.member__no { display: block; font-family: var(--f-ui); font-weight: 700; font-size: 14px; color: var(--ink-soft); }
 
-.member h2 { margin: 16px 4px 0; font-size: 34px; line-height: 1; }
-.member__role { display: inline-block; margin: 8px 4px 0; padding: 3px 10px; border-radius: 999px; background: rgba(125, 63, 242, .12); color: var(--string-dark); font-size: 14px; }
-.member p { margin: 12px 4px 0; font-size: 15px; }
-.member__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 14px 4px 0; }
+.member h2 { margin: 6px 0 0; font-size: clamp(30px, 3vw, 38px); line-height: 1; }
+.member__roles { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; padding: 0; list-style: none; }
+.member__roles li { padding: 3px 10px; border-radius: 999px; background: rgba(125, 63, 242, .12); color: var(--string-dark); font-size: 14px; }
+.member p { margin: 12px 0 0; font-size: 15px; }
+.member__links { display: flex; flex-wrap: wrap; gap: 8px; margin: 18px 0 0; }
 .member__links a { display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border: 2px solid var(--ink); border-radius: 8px; font-family: var(--f-ui); font-stretch: 75%; font-weight: 600; font-size: 14px; text-transform: uppercase; text-decoration: none; }
 .member__links a:hover { background: var(--ink); color: var(--snow); }
 
 .member .gcard__glare { border-radius: 18px; }
 .member.is-hovered .gcard__glare { opacity: .7; }
+
+.team-tools { margin-top: 64px; text-align: center; }
+.team-tools h2 { font-size: 22px; }
+.team-tools ul { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+.team-tools li { padding: 5px 14px; border: 1.5px solid rgba(34, 26, 54, .3); border-radius: 999px; font-size: 15px; }
 
 /* ---------- Play now ---------- */
 
@@ -1319,8 +1335,11 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
   align-items: start;
 }
 
-.play-cover { aspect-ratio: 16 / 9; border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -28px rgba(34, 26, 54, .75); }
-.play-cover > img { width: 100%; height: 100%; object-fit: cover; }
+.play-grid > div:first-child { position: sticky; top: 96px; }
+.play-cover { border-radius: 16px; overflow: hidden; background: #fff; box-shadow: 0 30px 60px -28px rgba(34, 26, 54, .75); }
+.play-cover img { width: 100%; height: auto; }
+.play-cover .media-btn { display: block; width: 100%; padding: 0; border: 0; background: none; cursor: zoom-in; }
+.play-cover .ph { aspect-ratio: 3 / 2; }
 
 .itch-widget { margin-top: 24px; }
 .itch-widget iframe { display: block; width: 100%; max-width: 552px; height: 167px; border: 0; border-radius: 10px; }
@@ -1364,6 +1383,14 @@ h1, h2, h3 { margin: 0; font-weight: 400; }
 .play-more a:hover { background: var(--ink); color: var(--snow); }
 
 .play-panel h2 { margin: 28px 0 10px; font-size: 22px; }
+.play-tagline { margin: 18px 0 0; font-size: 16px; }
+.play-about { margin: 0 0 10px; font-size: 15px; }
+.play-features { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 0; }
+@media (max-width: 500px) { .play-features { grid-template-columns: 1fr; } }
+.play-features div { padding: 12px 14px; border-radius: 10px; background: rgba(125, 63, 242, .07); border-left: 3px solid var(--string); }
+.play-features dt { font-family: var(--f-ui); font-stretch: 75%; font-weight: 700; font-size: 17px; text-transform: uppercase; }
+.play-features dd { margin: 2px 0 0; font-size: 15px; }
+.play-input { margin: 0; font-size: 16px; }
 .play-notes { margin: 0; padding-left: 20px; font-size: 15px; }
 .play-notes li + li { margin-top: 6px; }
 
@@ -1653,6 +1680,7 @@ kbd {
   .np__stage { width: 100%; grid-row: span 6; }
 
   .play-grid { grid-template-columns: 1fr; }
+  .play-grid > div:first-child { position: static; }
 }
 
 @media (max-width: 700px) {

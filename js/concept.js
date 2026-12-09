@@ -1,4 +1,4 @@
-/* CloudBreak — Concept page: one or more pinboards tied with purple string.
+/* Cloudbreak — Concept page: one or more pinboards tied with purple string.
    Edit CONCEPT in js/content.js (there are copy-paste templates there).
    Pictures go in assets/concept/ */
 (function () {
@@ -33,7 +33,7 @@
     // Anything else is a pinned picture: image, gif, video, YouTube or 3D model
     return '<figure class="board__item" data-id="' + esc(it.id) + '" style="' + style + '">' +
       '<div class="polaroid">' + anchors +
-        '<div class="polaroid__media">' + media(it.media, { title: it.caption, caption: it.caption }) + "</div>" +
+        '<div class="polaroid__media"' + (it.ratio ? ' style="aspect-ratio:' + esc(it.ratio) + '"' : "") + ">" + media(it.media, { title: it.caption, caption: it.caption }) + "</div>" +
         (it.caption ? "<figcaption>" + tag(it.placeholder) + esc(it.caption) + "</figcaption>" : "") +
       "</div></figure>";
   }

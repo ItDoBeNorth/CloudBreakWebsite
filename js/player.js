@@ -1,5 +1,5 @@
 /* =====================================================================
-   CloudBreak — the playlist player
+   Cloudbreak — the playlist player
    ---------------------------------------------------------------------
    One music engine for the whole site:
      · the corner player (bottom right, on every page except Music)

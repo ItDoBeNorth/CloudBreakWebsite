@@ -4,13 +4,20 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  cover.png             Playlist cover · square ~1000×1000
-  01-art.gif            Track 1 gif or picture (shown while it plays) · square
-  02.mp3                Track 2 audio (.mp3)
-  02-art.gif            Track 2 gif or picture (shown while it plays) · square
-  03.mp3                Track 3 audio (.mp3)
-  03-art.gif            Track 3 gif or picture (shown while it plays) · square
-  04.mp3                Track 4 audio (.mp3)
-  04-art.gif            Track 4 gif or picture (shown while it plays) · square
-  05.mp3                Track 5 audio (.mp3)
-  05-art.gif            Track 5 gif or picture (shown while it plays) · square
+  cover.webp            Playlist cover · square ~1000×1000
+  01-main-menu.mp3      Track 1 audio (.mp3)
+  cover.webp            Track 1 gif or picture (shown while it plays) · square
+  02-training.mp3       Track 2 audio (.mp3)
+  cover.webp            Track 2 gif or picture (shown while it plays) · square
+  03-battle-loop.mp3    Track 3 audio (.mp3)
+  cover.webp            Track 3 gif or picture (shown while it plays) · square
+  04-village-combat.mp3 Track 4 audio (.mp3)
+  cover.webp            Track 4 gif or picture (shown while it plays) · square
+  05-boss-theme.mp3     Track 5 audio (.mp3)
+  cover.webp            Track 5 gif or picture (shown while it plays) · square
+  06-auphkei-theme.mp3  Track 6 audio (.mp3)
+  cover.webp            Track 6 gif or picture (shown while it plays) · square
+  07-golem-theme.mp3    Track 7 audio (.mp3)
+  cover.webp            Track 7 gif or picture (shown while it plays) · square
+  08-end-credits.mp3    Track 8 audio (.mp3)
+  cover.webp            Track 8 gif or picture (shown while it plays) · square

@@ -1,4 +1,4 @@
-/* CloudBreak — art page: card deck, process on the string, final piece.
+/* Cloudbreak — art page: card deck, process on the string, final piece.
    Cards, stages and files are set in ART_CARDS in js/content.js
    (there's a copy-paste TEMPLATE at the end of that list for new cards). */
 (function () {

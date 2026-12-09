@@ -10,7 +10,7 @@
      3. CONCEPT     the pinboards on the Concept page (+ templates)
      4. ART_CARDS   the game cards on the Art page  (+ a template for new cards)
      5. MUSIC       the playlist (corner player + Music page)
-     6. TEAM        the About the Team page
+     6. TEAM        the About the Team page (names, roles, links)
      7. PLAY        the Play Now page (itch.io links)
 
    HOW FILES WORK (the easy way)
@@ -40,7 +40,7 @@
    1. SITE
    ===================================================================== */
 const SITE = {
-  title: "CloudBreak",
+  title: "Cloudbreak",
 
   // Logo image to use instead of the typed title. "" = typed title.
   // (To change the title FONT, see the top of css/style.css)
@@ -70,7 +70,7 @@ const SITE = {
    ===================================================================== */
 const HOME = {
   label: "About the project",
-  heading: "A short headline that sums up CloudBreak",
+  heading: "A short headline that sums up Cloudbreak",
   text: "Two or three sentences about the game: who you play, where it happens, and what makes it worth following.",
   placeholder: true,
 
@@ -106,40 +106,42 @@ const HOME = {
    TEMPLATE — text note:
      { id: "my-note", type: "note", title: "Heading", text: "What it says.", width: 4 },
 
+   ratio  optional shape of a picture, e.g. "2 / 1" for a wide panorama (default "4 / 3")
+
    TEMPLATE — pinned picture (any media works: image, gif, video, youtube, model):
      { id: "my-pic", type: "image", media: { type: "image", src: "assets/concept/my-pic.png" }, caption: "Caption", width: 4 },
    ===================================================================== */
 const CONCEPT = {
-  intro: "The ideas behind CloudBreak, pinned up and tied together.",
-  introPlaceholder: true,
+  intro: "The ideas behind Cloudbreak, pinned up and tied together.",
 
   boards: [
     {
       title: "The idea",
-      text: "What CloudBreak is and how it plays.",
-      placeholder: true,
+      text: "A third-person fantasy action RPG where players fight alongside a powerful dragon companion.",
       items: [
-        { id: "pitch", type: "note", title: "The pitch", text: "One paragraph on the core idea of the game.", placeholder: true, width: 4 },
-        { id: "mood", type: "image", media: { type: "image", src: "assets/concept/mood.png", label: "Mood board", size: "1200 × 900" }, caption: "Caption for this image", placeholder: true, width: 5 },
-        { id: "mechanic", type: "note", title: "Core mechanic", text: "What you actually do, moment to moment.", placeholder: true, width: 3 },
-        { id: "question", type: "note", title: "Open question", text: "Something you're still figuring out.", placeholder: true, width: 5 },
-        { id: "inspo", type: "image", media: { type: "image", src: "assets/concept/inspiration.png", label: "Inspiration / reference", size: "1400 × 900" }, caption: "Caption for this image", placeholder: true, width: 7 },
+        { id: "pitch", type: "note", title: "The pitch", text: "What game have you played that you're sad never got a sequel? For us it's Titanfall 2. We loved its pilot-and-titan teamwork so much that we made our own take on it: Cloudbreak, a game about the bond between a rider and her dragon.", placeholder: true, width: 4 },
+        { id: "world", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/world.webp", label: "World concept art" }, caption: "Work in progress: the world of Cloudbreak, floating islands above the clouds.", placeholder: true, width: 5 },
+        { id: "mechanic", type: "note", title: "Core mechanic", text: "Fight on foot as Vaya, call in Charyx's abilities, or swap to the dragon and take to the skies. Dragon stamina and a slowly refilling magic pool keep the big moves balanced.", placeholder: true, width: 3 },
+        { id: "vaya", type: "image", media: { type: "image", src: "assets/concept/vaya.png", label: "Vaya", size: "1000 × 1000" }, caption: "Vaya, a newly bonded Rider.", placeholder: true, width: 4 },
+        { id: "question", type: "note", title: "Open question", text: "With only a few months, what matters most? We put our time into VFX that make every action feel impactful, and custom music for each moment of the game.", placeholder: true, width: 3 },
+        { id: "map", type: "image", media: { type: "image", src: "assets/concept/map.png", label: "Map or layout sketch", size: "1400 × 900" }, caption: "Map / layout", placeholder: true, width: 5 },
+        { id: "auphkei", type: "image", media: { type: "image", src: "assets/concept/auphkei.png", label: "Auphkei", size: "1000 × 1000" }, caption: "Auphkei, a threat too large to face alone.", placeholder: true, width: 5 },
       ],
-      links: [["pitch", "mood"], ["mood", "mechanic"], ["pitch", "question"], ["mechanic", "inspo"], ["question", "inspo"]],
+      links: [["pitch", "world"], ["world", "mechanic"], ["mechanic", "vaya"], ["vaya", "question"], ["question", "map"], ["map", "auphkei"]],
     },
+
+    /* ---------- SWITCHED OFF FOR NOW: "The world" board ----------
+       To bring it back, delete this line and the matching one at the end.
     {
       title: "The world",
       text: "Where it happens and who you meet.",
-      placeholder: true,
       items: [
-        { id: "world", type: "image", media: { type: "image", src: "assets/concept/world.png", label: "World / setting sketch", size: "1200 × 900" }, caption: "Caption for this image", placeholder: true, width: 5 },
-        { id: "vaya", type: "note", title: "Vaya", text: "Who she is and what she wants.", placeholder: true, width: 3 },
-        { id: "charyx", type: "image", media: { type: "image", src: "assets/concept/charyx.png", label: "Charyx idea", size: "1000 × 1000" }, caption: "Caption for this image", placeholder: true, width: 4 },
-        { id: "map", type: "image", media: { type: "image", src: "assets/concept/map.png", label: "Map or layout sketch", size: "1400 × 900" }, caption: "Caption for this image", placeholder: true, width: 7 },
-        { id: "auphkei", type: "note", title: "Auphkei", text: "What makes the boss a threat.", placeholder: true, width: 5 },
+        { id: "w-world", type: "image", media: { type: "image", src: "assets/concept/world-2.png", label: "World / setting sketch", size: "1200 × 900" }, caption: "Caption for this image", placeholder: true, width: 5 },
+        { id: "w-charyx", type: "image", media: { type: "image", src: "assets/concept/charyx.png", label: "Charyx idea", size: "1000 × 1000" }, caption: "Caption for this image", placeholder: true, width: 4 },
       ],
-      links: [["world", "vaya"], ["vaya", "charyx"], ["world", "map"], ["charyx", "auphkei"], ["map", "auphkei"]],
+      links: [["w-world", "w-charyx"]],
     },
+    ---------- end of switched-off board ---------- */
 
     /* ---------- TEMPLATE: a new board. Copy from { to }, paste above the ], line ----------
     {
@@ -178,8 +180,7 @@ const ART_CARDS = [
     kind: "Dragon",
     art: "assets/cards/charyx/card.png",
     face: "",
-    blurb: "One line about Charyx.",
-    placeholder: true,
+    blurb: "Our Soulbonded Stalwart Friend",
     stages: [
       { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
       { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
@@ -192,11 +193,10 @@ const ART_CARDS = [
   {
     id: "vaya",
     name: "Vaya",
-    kind: "Main Character",
+    kind: "Main character",
     art: "assets/cards/vaya/card.png",
     face: "",
-    blurb: "One line about Vaya.",
-    placeholder: true,
+    blurb: "The Valiant Hero",
     stages: [
       { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
       { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
@@ -210,16 +210,17 @@ const ART_CARDS = [
     id: "golem",
     name: "The Golem",
     kind: "Creature",
-    art: "assets/cards/golem/card.png",
+    art: "assets/cards/golem/card.webp",
     face: "",
-    blurb: "One line about the Golem.",
-    placeholder: true,
+    blurb: "The Guardian of the Cloud Temple",
     stages: [
-      { title: "Thumbnails", text: "Early shapes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/golem/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
-      { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/golem/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
-      { title: "Materials", text: "What it's made of.", placeholder: true, media: { type: "image", src: "assets/cards/golem/03-materials.png", label: "Material studies", size: "1200 × 1200" } },
+      { title: "Planning", text: "Reference board exploring three directions: overgrowth nature, blocky and runic, and ancient tech.", placeholder: true, media: { type: "image", src: "assets/cards/golem/01-planning.webp", label: "Planning board" } },
+      { title: "Concept", text: "Blocky stone body, cloud swirls on the shoulders and a glowing blue core.", placeholder: true, media: { type: "image", src: "assets/cards/golem/02-concept.webp", label: "Concept sketch" } },
+      { title: "Sketch timelapse", text: "The concept drawing coming together.", placeholder: true, media: { type: "image", src: "assets/cards/golem/03-timelapse.gif", label: "Timelapse gif" } },
+      { title: "Modeling", text: "Modeled from scratch in Blender, piece by piece.", placeholder: true, media: { type: "image", src: "assets/cards/golem/04-model.webp", label: "Model" } },
+      { title: "Rigging and animation", text: "Rigged and animated so it can fight.", placeholder: true, media: { type: "image", src: "assets/cards/golem/05-rig.gif", label: "Rig gif" } },
     ],
-    final: { title: "Final model", text: "Drag to spin. Scroll or pinch to zoom.", placeholder: true, media: { type: "model", src: "assets/cards/golem/final.glb", label: "3D model", size: ".glb file" } },
+    final: { title: "In game", text: "The Golem in the arena.", placeholder: true, media: { type: "image", src: "assets/cards/golem/final.webp", label: "In-game shot", alt: "The Golem in game" } },
   },
 
   {
@@ -228,8 +229,7 @@ const ART_CARDS = [
     kind: "Boss",
     art: "assets/cards/auphkei/card.png",
     face: "",
-    blurb: "One line about Auphkei.",
-    placeholder: true,
+    blurb: "The Wrath of a Stolen Future",
     stages: [
       { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
       { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
@@ -245,8 +245,7 @@ const ART_CARDS = [
     kind: "Environment",
     art: "assets/cards/environment/card.png",
     face: "",
-    blurb: "One line about the world.",
-    placeholder: true,
+    blurb: "The Start to a Greater Fantastical Realm",
     stages: [
       { title: "Reference", text: "What inspired the look.", placeholder: true, media: { type: "image", src: "assets/cards/environment/01-reference.png", label: "Reference board", size: "1600 × 1000" } },
       { title: "Blockout", text: "Rough shapes and scale.", placeholder: true, media: { type: "image", src: "assets/cards/environment/02-blockout.png", label: "Blockout screenshot", size: "1600 × 900" } },
@@ -262,8 +261,7 @@ const ART_CARDS = [
     kind: "Items",
     art: "assets/cards/items/card.png",
     face: "",
-    blurb: "One line about the items.",
-    placeholder: true,
+    blurb: "The Trinkets of Cloudbreak",
     stages: [
       { title: "Sketches", text: "Ideas for what you can find.", placeholder: true, media: { type: "image", src: "assets/cards/items/01-sketches.png", label: "Item sketches", size: "1600 × 1000" } },
       { title: "Callouts", text: "How they work.", placeholder: true, media: { type: "image", src: "assets/cards/items/02-callouts.png", label: "Callout sheet", size: "1600 × 1000" } },
@@ -278,8 +276,7 @@ const ART_CARDS = [
     kind: "VFX · Lighting · UI",
     art: "assets/cards/visuals/card.png",
     face: "",
-    blurb: "One line about the look: effects, light and interface.",
-    placeholder: true,
+    blurb: "The Creative Vision of a Magical World",
     stages: [
       { title: "VFX tests", text: "Effects you tried: clouds, wind, magic, impacts.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/01-vfx.gif", label: "VFX test gif", size: "1280 × 720 · .gif" } },
       { title: "Lighting", text: "Time of day, mood and colour of the light.", placeholder: true, media: { type: "image", src: "assets/cards/visuals/02-lighting.png", label: "Lighting study", size: "1600 × 900" } },
@@ -316,67 +313,93 @@ const ART_CARDS = [
    it keeps playing in the corner as people move around the site.
 
    Files live in assets/music/
-     cover.png      the playlist cover (square)
-     01.mp3         the song for track 1, 02.mp3 for track 2, ...
-     01-art.gif     the gif or picture shown while track 1 plays
+     cover.webp            the playlist picture
+     01-main-menu.mp3 ...  the songs, numbered in playlist order
+
+   image: the gif or picture shown while that track plays. Every track uses
+          the playlist picture for now; give a track its own by saving e.g.
+          assets/music/01-art.gif and changing that track's image src.
 
    Each track's sound can come from:
      src: "assets/music/01.mp3"                                  a file in the site
      soundcloud: "https://soundcloud.com/you/track-name"         a SoundCloud track
-     soundcloud: "https://soundcloud.com/you/sets/list", index: 2  3rd song of a playlist (counting from 0)
    length: "2:31"  is optional; file tracks work it out themselves.
    ===================================================================== */
 const MUSIC = {
-  intro: "The soundtrack so far. Press play and keep browsing.",
-  introPlaceholder: true,
+  // Song descriptions on the Music page: switched off for now. Set to true to show them.
+  showDescriptions: false,
+
+  intro: "The Cloudbreak soundtrack. Press play and keep exploring.",
 
   playlist: {
-    title: "CloudBreak Original Soundtrack",
-    by: "Aurora N",
-    cover: "assets/music/cover.png",
-    placeholder: true,
+    title: "Cloudbreak Original Soundtrack",
+    by: "Andrew Henry, Britt Boughan & Aurora N",
+    cover: "assets/music/cover.webp",
   },
 
   tracks: [
     {
-      title: "Track title",
-      summary: "Where it plays in the game",
-      description: "A few sentences about this track: the moment it's for, what inspired it, what instrument carries it.",
-      image: { type: "image", src: "assets/music/01-art.gif", label: "Track gif or picture", size: "1000 × 1000" },
-      soundcloud: "https://soundcloud.com/aurora-n-656747005/sets/testing",
-      index: 0,
+      title: "Main Menu",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/01-main-menu.mp3",
       placeholder: true,
     },
     {
-      title: "Track title",
-      summary: "Where it plays in the game",
-      description: "A few sentences about this track.",
-      image: { type: "image", src: "assets/music/02-art.gif", label: "Track gif or picture", size: "1000 × 1000" },
-      src: "assets/music/02.mp3",
+      title: "Training",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/02-training.mp3",
       placeholder: true,
     },
     {
-      title: "Track title",
-      summary: "Where it plays in the game",
-      description: "A few sentences about this track.",
-      image: { type: "image", src: "assets/music/03-art.gif", label: "Track gif or picture", size: "1000 × 1000" },
-      src: "assets/music/03.mp3",
+      title: "Battle Loop",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/03-battle-loop.mp3",
       placeholder: true,
     },
     {
-      title: "Track title",
-      summary: "Where it plays in the game",
-      description: "A few sentences about this track.",
-      image: { type: "image", src: "assets/music/04-art.gif", label: "Track gif or picture", size: "1000 × 1000" },
-      src: "assets/music/04.mp3",
+      title: "Village Combat",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/04-village-combat.mp3",
       placeholder: true,
     },
     {
-      title: "Track title",
-      summary: "Where it plays in the game",
-      description: "A few sentences about this track.",
-      image: { type: "image", src: "assets/music/05-art.gif", label: "Track gif or picture", size: "1000 × 1000" },
-      src: "assets/music/05.mp3",
+      title: "Boss Theme",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/05-boss-theme.mp3",
+      placeholder: true,
+    },
+    {
+      title: "Auphkei Theme",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/06-auphkei-theme.mp3",
+      placeholder: true,
+    },
+    {
+      title: "Golem Theme",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/07-golem-theme.mp3",
+      placeholder: true,
+    },
+    {
+      title: "End Credits",
+      summary: "",              // optional short line under the title in the list
+      description: "A few sentences about this track: the moment it's for and what inspired it.",
+      image: { type: "image", src: "assets/music/cover.webp", label: "Track gif or picture", size: "1000 × 1000" },
+      src: "assets/music/08-end-credits.mp3",
       placeholder: true,
     },
   ],
@@ -385,44 +408,57 @@ const MUSIC = {
 
 /* =====================================================================
    6. TEAM — the About the Team page
-   Photos/portraits go in assets/team/ (square, ~800 × 800).
+   role:  separate roles with " and " and each one gets its own tag
+   links: add or remove { label, url } lines; any label works
+   bio:   optional, e.g.  bio: "A line about them.",
    ===================================================================== */
 const TEAM = {
-  intro: "The people making CloudBreak.",
-  introPlaceholder: true,
+  intro: "Five people making Cloudbreak.",
+
+  // "Built with" line under the team cards. Delete the line to hide it.
+  tools: ["Unity 6.6", "URP", "C#", "Blender", "FL Studio", "Krita", "Ableton"],
 
   members: [
     {
-      name: "Name",
-      role: "Role",
-      bio: "A line or two about what they do on the project.",
-      photo: "assets/team/member-1.png",
-      links: [ /* { label: "Portfolio", url: "https://..." }, */ ],
-      placeholder: true,
+      name: "Aurora Namjoshi",
+      role: "Lead Artist and Programmer",
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/aurora-namjoshi" },
+        { label: "itch.io", url: "https://itdobenorth.itch.io/" },
+      ],
     },
     {
-      name: "Name",
-      role: "Role",
-      bio: "A line or two about what they do on the project.",
-      photo: "assets/team/member-2.png",
-      links: [],
-      placeholder: true,
+      name: "Andrew Henry",
+      role: "VFX and Art and Music",
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/andrew--henry/" },
+        { label: "ArtStation", url: "https://www.artstation.com/andrewhenryvfx" },
+        { label: "itch.io", url: "https://ajh00.itch.io/" },
+      ],
     },
     {
-      name: "Name",
-      role: "Role",
-      bio: "A line or two about what they do on the project.",
-      photo: "assets/team/member-3.png",
-      links: [],
-      placeholder: true,
+      name: "Britt Boughan",
+      role: "Project Manager and Lead Developer and Music",
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/britt-boughan" },
+        { label: "itch.io", url: "https://rame124.itch.io/" },
+      ],
     },
     {
-      name: "Name",
-      role: "Role",
-      bio: "A line or two about what they do on the project.",
-      photo: "assets/team/member-4.png",
-      links: [],
-      placeholder: true,
+      name: "Zach Nicolosi",
+      role: "Programmer",
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/znicolosi/" },
+        { label: "itch.io", url: "https://znicolosi.itch.io/" },
+      ],
+    },
+    {
+      name: "Matthew Rust",
+      role: "SFX and UI",
+      links: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/matthew-rust-gamedevelopement/" },
+        { label: "itch.io", url: "https://matthew-rust.itch.io/" },
+      ],
     },
   ],
 };
@@ -432,43 +468,57 @@ const TEAM = {
    7. PLAY — the Play Now page
    ===================================================================== */
 const PLAY = {
-  intro: "Play the latest build of CloudBreak on itch.io.",
-  introPlaceholder: true,
+  intro: "Become a Dragon Rider.",
 
   // Your game's itch.io page. The big button links here.
-  itchUrl: "",
+  itchUrl: "https://itdobenorth.itch.io/cloudbreak",
 
   // OPTIONAL itch.io widget: on your itch page go to Edit game -> Distribute ->
   // Embed game, and copy the number from the link (itch.io/embed/1234567).
   itchEmbedId: "",
 
-  cover: { type: "image", src: "assets/play/cover.png", label: "Game cover / key art", size: "1600 × 900" },
+  // The poster (click it to see it full size)
+  cover: { type: "image", src: "assets/play/poster.webp", label: "Poster", alt: "Cloudbreak poster" },
 
+  // Little tags above the button
   status: "Prototype",
-  version: "v0.1",
-  platforms: ["Windows", "Mac", "Web"],
-  placeholder: true,
+  // version: "v0.1",                          // switched off for now
+  // platforms: ["Windows", "Mac", "Web"],     // switched off for now
+
+  // One line under the button (from the poster)
+  tagline: "A third-person fantasy action RPG where players fight alongside a powerful dragon companion.",
+
+  /* ---------- SWITCHED OFF FOR NOW: the longer "About the game" text ----------
+  about: [
+    "In Cloudbreak, players take on the role of Vaya, a newly bonded Rider learning to fight alongside their dragon, Charyx.",
+    "The world is built around a simple idea: the rider and dragon are individually powerful, but strongest when their abilities are used together. Players must learn when to fight on foot, when to call on Charyx for support, and when to take to the skies against threats too large to face alone.",
+  ],
+  ---------- end of switched-off text ---------- */
+
+  // Core features: [name, short line]
+  features: [
+    ["Dragon Flight", "Fly freely on Charyx's back."],
+    ["Dual-Scale Combat", "Vaya takes the small foes, Charyx the giants."],
+    ["Coordinated Combat", "Rider and dragon fight the same encounter."],
+    ["Rider Combat", "Melee attacks and magic on foot."],
+  ],
+
+  // Shown under "Controls"
+  input: "Controller and keyboard & mouse",
 
   // Extra buttons under the main one. Delete any you don't need.
   links: [
-    // { label: "Devlog", url: "https://YOU.itch.io/cloudbreak/devlog" },
-    // { label: "Discord", url: "https://discord.gg/YOUR-INVITE" },
+    // { label: "Devlog", url: "https://itdobenorth.itch.io/cloudbreak/devlog" },
   ],
 
-  // "What's in this build" list
-  notes: [
-    "What a player can do in this build.",
-    "What's new since the last build.",
-    "Known issues, if any.",
-  ],
-  notesPlaceholder: true,
-
-  // Controls table: [key, what it does]
+  /* ---------- SWITCHED OFF FOR NOW ----------
+     A full controls table. To use it, delete this line and the matching one
+     below, and fill in the keys.
   controls: [
     ["WASD", "Move"],
     ["Space", "Jump"],
     ["Mouse", "Look"],
     ["Esc", "Pause"],
   ],
-  controlsPlaceholder: true,
+  ---------- end of switched-off controls ---------- */
 };

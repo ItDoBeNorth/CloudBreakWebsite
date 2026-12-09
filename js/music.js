@@ -1,4 +1,4 @@
-/* CloudBreak — music page: the full playlist view.
+/* Cloudbreak — music page: the full playlist view.
    It controls the same music engine as the corner player (js/player.js),
    so the song keeps playing when you go to another page.
    Edit MUSIC in js/content.js. Files go in assets/music/ */
@@ -62,7 +62,9 @@
     const where = $("[data-np-where]");
     where.textContent = t.summary || "";
     where.hidden = !t.summary;
-    $("[data-np-desc]").innerHTML = tag(t.placeholder) + esc(t.description || "");
+    const desc = $("[data-np-desc]");
+    desc.hidden = data.showDescriptions === false || !t.description;   // switched off in content.js
+    desc.innerHTML = tag(t.placeholder) + esc(t.description || "");
 
     $("[data-pb-thumb]").innerHTML = "♪" + (t.image && t.image.src ? '<img src="' + esc(t.image.src) + '" alt="" data-hide-missing>' : "");
     $("[data-pb-title]").textContent = t.title || "";

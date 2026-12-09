@@ -1,4 +1,4 @@
-/* CloudBreak — home page. Edit SITE and HOME in js/content.js */
+/* Cloudbreak — home page. Edit SITE and HOME in js/content.js */
 (function () {
   "use strict";
   const { esc, tag, img, site } = CB;
@@ -8,7 +8,7 @@
   const hero = document.querySelector("[data-hero]");
   const ph = document.querySelector("[data-hero-ph]");
   const clouds = hero.querySelector("[data-hero-clouds]");
-  const showPlaceholder = () => { ph.hidden = false; if (clouds) clouds.hidden = false; };
+  const showPlaceholder = () => { if (ph) ph.hidden = false; if (clouds) clouds.hidden = false; };
 
   if (site.heroVideo) {
     const v = document.createElement("video");
@@ -29,7 +29,7 @@
 
   /* Title: typed in the title font, or a logo image */
   const title = document.querySelector("[data-hero-title]");
-  if (site.logo) title.innerHTML = '<img src="' + esc(site.logo) + '" alt="' + esc(site.title || "CloudBreak") + '">';
+  if (site.logo) title.innerHTML = '<img src="' + esc(site.logo) + '" alt="' + esc(site.title || "Cloudbreak") + '">';
   else if (site.title) title.textContent = site.title;
 
   /* Trailer thumbnail */
@@ -49,5 +49,5 @@
   ).join(""));
 
   /* Scrolling strip of the title */
-  set("[data-marquee]", new Array(16).fill("<span>" + esc(site.title || "CloudBreak") + "</span>").join(""));
+  set("[data-marquee]", new Array(16).fill("<span>" + esc(site.title || "Cloudbreak") + "</span>").join(""));
 })();
