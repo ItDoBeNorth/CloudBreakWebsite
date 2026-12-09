@@ -4,7 +4,7 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              The Items card art (inside the frame) · portrait ~600×760
+  card.webp             The Items card art (inside the frame) · portrait ~600×760
   01-music-box.gif      Step 1: The Music Box · 
   02-turret.webp        Step 2: Turret · 
   03-sword.webp         Step 3: Player sword · 

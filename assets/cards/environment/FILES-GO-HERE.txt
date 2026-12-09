@@ -4,8 +4,10 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              The Environment card art (inside the frame) · portrait ~600×760
+  card.webp             The Environment card art (inside the frame) · portrait ~600×760
   01-cloud-temple.webp  Step 1: Cloud Temple model · 
   02-temple-interior.webpStep 2: Cloud Temple interior · 
-  03-village.webp       Step 3: Village models · 
-  final.png             Final: In game · 1920 × 1080
+  03-temple-map.webp    Step 3: Temple map · 
+  04-village.webp       Step 4: Village models · 
+  05-village-environment.webpStep 5: Village in game · 
+  final.webp            Final: In game · 

@@ -4,7 +4,7 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              Auphkei card art (inside the frame) · portrait ~600×760
+  card.webp             Auphkei card art (inside the frame) · portrait ~600×760
   01-model.webp         Step 1: Model · 
   02-texture.webp       Step 2: Texture · 
   03-rig.webp           Step 3: Rig · 

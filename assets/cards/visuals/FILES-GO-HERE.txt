@@ -4,9 +4,9 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              The Visuals card art (inside the frame) · portrait ~600×760
-  01-vfx.gif            Step 1: VFX tests · 1280 × 720 · .gif
-  02-lighting.png       Step 2: Lighting · 1600 × 900
-  03-ui-mockup.png      Step 3: UI mockups · 1600 × 900
-  04-ui-motion.mp4      Step 4: UI in motion · 1280 × 720 · .mp4
-  final.mp4             Final: Visuals reel · 1920 × 1080 · .mp4
+  card.webp             The Visuals card art (inside the frame) · portrait ~600×760
+  01-vfx.webp           Step 1: VFX · 
+  02-bond-visuals.webp  Step 2: The Bond visuals · 
+  03-vfx.webp           Step 3: VFX · 
+  04-lighting.webp      Step 4: Lighting · 
+  final.webp            Final: Temple lighting · 
