@@ -70,16 +70,15 @@ const SITE = {
    ===================================================================== */
 const HOME = {
   label: "About the project",
-  heading: "A short headline that sums up Cloudbreak",
-  text: "Two or three sentences about the game: who you play, where it happens, and what makes it worth following.",
-  placeholder: true,
+  heading: "Become a Dragon Rider",
+  text: "Cloudbreak is a third-person fantasy action RPG where you fight as Vaya alongside your dragon, Charyx. Fight on foot, call on Charyx for support, or take to the skies against threats too large to face alone.",
 
   // The two tilted cards beside the blurb
   cards: [
-    { src: "assets/site/home-card-1.png", label: "Key art card", size: "600 × 840" },
-    { src: "assets/site/home-card-2.png", label: "Character card", size: "600 × 840" },
+    { src: "assets/site/home-card-2.webp", label: "In game" },
+    { src: "assets/site/home-card-1.webp", label: "The Bond" },   // the second card sits on top
   ],
-};
+}
 
 
 /* =====================================================================
@@ -100,6 +99,10 @@ const HOME = {
      The board is 12 columns wide. Cards fill rows left to right, so make
      each row add up to 12 (e.g. 4 + 5 + 3, or 7 + 5).
      width  how many columns (3 narrow · 4 · 6 half · 12 full)
+     start    optional: which column it starts at (1–12), e.g. to centre it
+     sticker  optional: a little sticker on the corner of the card
+              { src: "assets/concept/stickers/name.png", corner: "top-right", size: 72, tilt: 12 }
+              corner: top-left · top-right · bottom-left · bottom-right
      tilt   optional angle in degrees, e.g. -2 or 3   (default: a random-looking tilt)
      nudge  optional push down in pixels, e.g. 40     (default: varies)
 
@@ -119,15 +122,17 @@ const CONCEPT = {
       title: "The idea",
       text: "A third-person fantasy action RPG where players fight alongside a powerful dragon companion.",
       items: [
-        { id: "pitch", type: "note", title: "The pitch", text: "What game have you played that you're sad never got a sequel? For us it's Titanfall 2. We loved its pilot-and-titan teamwork so much that we made our own take on it: Cloudbreak, a game about the bond between a rider and her dragon.", placeholder: true, width: 4 },
-        { id: "world", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/world.webp", label: "World concept art" }, caption: "Work in progress: the world of Cloudbreak, floating islands above the clouds.", placeholder: true, width: 5 },
-        { id: "mechanic", type: "note", title: "Core mechanic", text: "Fight on foot as Vaya, call in Charyx's abilities, or swap to the dragon and take to the skies. Dragon stamina and a slowly refilling magic pool keep the big moves balanced.", placeholder: true, width: 3 },
-        { id: "vaya", type: "image", media: { type: "image", src: "assets/concept/vaya.png", label: "Vaya", size: "1000 × 1000" }, caption: "Vaya, a newly bonded Rider.", placeholder: true, width: 4 },
-        { id: "question", type: "note", title: "Open question", text: "With only a few months, what matters most? We put our time into VFX that make every action feel impactful, and custom music for each moment of the game.", placeholder: true, width: 3 },
-        { id: "map", type: "image", media: { type: "image", src: "assets/concept/map.png", label: "Map or layout sketch", size: "1400 × 900" }, caption: "Map / layout", placeholder: true, width: 5 },
-        { id: "auphkei", type: "image", media: { type: "image", src: "assets/concept/auphkei.png", label: "Auphkei", size: "1000 × 1000" }, caption: "Auphkei, a threat too large to face alone.", placeholder: true, width: 5 },
+        { id: "pitch", type: "note", title: "The pitch", text: "Titanfall 2 never got a sequel, so we made our own take on its pilot-and-titan bond: a rider and her dragon.", placeholder: true, width: 4 },
+        { id: "world", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/world.webp", label: "World concept art" }, caption: "Work in progress: the world.", placeholder: true, width: 5 },
+        { id: "mechanic", type: "note", title: "Core mechanic", text: "Fight as Vaya, call in Charyx, or take to the skies.", placeholder: true, width: 3 },
+        { id: "bond", type: "image", ratio: "1 / 1", media: { type: "image", src: "assets/concept/character-concepts.webp", label: "Character concepts" }, caption: "The Bond", width: 4,
+          sticker: { src: "assets/concept/stickers/player-mask.png", corner: "top-left", size: 88 } },
+        { id: "question", type: "note", title: "Open question", text: "A few months to build it: what matters most?", placeholder: true, width: 3 },
+        { id: "map", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/map.webp", label: "Map / layout" }, caption: "The Cloud Temple.", placeholder: true, width: 5 },
+        { id: "bond-game", type: "image", ratio: "2 / 1", media: { type: "image", src: "assets/concept/the-bond.webp", label: "The Bond in game" }, caption: "Vaya and Charyx in game.", placeholder: true, width: 8, start: 5, nudge: -100, tilt: -1,
+          sticker: { src: "assets/concept/stickers/dragon-heart.png", corner: "top-right", size: 88 } },
       ],
-      links: [["pitch", "world"], ["world", "mechanic"], ["mechanic", "vaya"], ["vaya", "question"], ["question", "map"], ["map", "auphkei"]],
+      links: [["pitch", "world"], ["world", "mechanic"], ["mechanic", "bond"], ["bond", "question"], ["question", "map"], ["map", "bond-game"]],
     },
 
     /* ---------- SWITCHED OFF FOR NOW: "The world" board ----------
@@ -178,32 +183,34 @@ const ART_CARDS = [
     id: "charyx",
     name: "Charyx",
     kind: "Dragon",
-    art: "assets/cards/charyx/card.png",
+    art: "assets/cards/charyx/card.webp",
     face: "",
     blurb: "Our Soulbonded Stalwart Friend",
     stages: [
-      { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
-      { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
-      { title: "Turnaround", text: "Front, side, back.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/03-turnaround.gif", label: "Turnaround gif", size: "1000 × 1000 · .gif" } },
-      { title: "Colour", text: "Palette and markings.", placeholder: true, media: { type: "image", src: "assets/cards/charyx/04-colour.png", label: "Colour pass", size: "1200 × 1200" } },
+      { title: "Concept", media: { type: "image", src: "assets/cards/charyx/01-concept.webp", label: "Concept sheet" } },
+      { title: "Sculpt", media: { type: "image", src: "assets/cards/charyx/02-sculpt.webp", label: "Sculpt" } },
+      { title: "Retopology", media: { type: "image", src: "assets/cards/charyx/03-retopo.webp", label: "Retopo" } },
+      { title: "Animation", media: { type: "image", src: "assets/cards/charyx/04-animation.gif", label: "Animation gif" } },
+      { title: "UVs", media: { type: "image", src: "assets/cards/charyx/05-uvs.webp", label: "UV layout" } },
+      { title: "Texture", media: { type: "image", src: "assets/cards/charyx/06-texture.webp", label: "Textured model" } },
     ],
-    final: { title: "Final model", text: "Drag to spin. Scroll or pinch to zoom.", placeholder: true, media: { type: "model", src: "assets/cards/charyx/final.glb", label: "3D model", size: ".glb file" } },
+    final: { title: "Charyx in game", text: "", media: { type: "image", src: "assets/cards/charyx/final.webp", label: "Charyx in game", alt: "Charyx breathing fire in game" } },
   },
 
   {
     id: "vaya",
     name: "Vaya",
     kind: "Main character",
-    art: "assets/cards/vaya/card.png",
+    art: "assets/cards/vaya/card.webp",
     face: "",
     blurb: "The Valiant Hero",
     stages: [
-      { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
-      { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
-      { title: "Turnaround", text: "Front, side, back.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/03-turnaround.gif", label: "Turnaround gif", size: "1000 × 1000 · .gif" } },
-      { title: "Colour", text: "Palette and outfit.", placeholder: true, media: { type: "image", src: "assets/cards/vaya/04-colour.png", label: "Colour pass", size: "1200 × 1200" } },
+      { title: "Concept", media: { type: "image", src: "assets/cards/vaya/01-concept.webp", label: "Character sheet" } },
+      { title: "Box model", media: { type: "image", src: "assets/cards/vaya/02-box-model.webp", label: "Box model" } },
+      { title: "Model", media: { type: "image", src: "assets/cards/vaya/03-model.webp", label: "Model" } },
+      { title: "Texture", media: { type: "image", src: "assets/cards/vaya/04-texture.webp", label: "Textured model" } },
     ],
-    final: { title: "Final model", text: "Drag to spin. Scroll or pinch to zoom.", placeholder: true, media: { type: "model", src: "assets/cards/vaya/final.glb", label: "3D model", size: ".glb file" } },
+    final: { title: "Vaya in game", text: "", media: { type: "image", src: "assets/cards/vaya/final.webp", label: "Vaya in game", alt: "Vaya in front of the Cloud Temple" } },
   },
 
   {
@@ -231,12 +238,11 @@ const ART_CARDS = [
     face: "",
     blurb: "The Wrath of a Stolen Future",
     stages: [
-      { title: "Thumbnails", text: "Early silhouettes you tried.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/01-thumbnails.png", label: "Thumbnail sketches", size: "1600 × 1000" } },
-      { title: "Sketch", text: "The direction you picked.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/02-sketch.png", label: "Sketch", size: "1200 × 1200" } },
-      { title: "Attack ideas", text: "How the fight plays out.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/03-attacks.gif", label: "Attack animation gif", size: "1280 × 720 · .gif" } },
-      { title: "Colour", text: "Palette.", placeholder: true, media: { type: "image", src: "assets/cards/auphkei/04-colour.png", label: "Colour pass", size: "1200 × 1200" } },
+      { title: "Model", media: { type: "image", src: "assets/cards/auphkei/01-model.webp", label: "Model" } },
+      { title: "Texture", media: { type: "image", src: "assets/cards/auphkei/02-texture.webp", label: "Textured model" } },
+      { title: "Rig", media: { type: "image", src: "assets/cards/auphkei/03-rig.webp", label: "Rig" } },
     ],
-    final: { title: "Boss fight", text: "The finished encounter.", placeholder: true, media: { type: "video", src: "assets/cards/auphkei/final.mp4", label: "Final video", size: "1920 × 1080 · .mp4" } },
+    final: { title: "Auphkei in game", text: "", media: { type: "image", src: "assets/cards/auphkei/final.png", label: "Auphkei in game", size: "1920 × 1080" } },
   },
 
   {
@@ -247,12 +253,11 @@ const ART_CARDS = [
     face: "",
     blurb: "The Start to a Greater Fantastical Realm",
     stages: [
-      { title: "Reference", text: "What inspired the look.", placeholder: true, media: { type: "image", src: "assets/cards/environment/01-reference.png", label: "Reference board", size: "1600 × 1000" } },
-      { title: "Blockout", text: "Rough shapes and scale.", placeholder: true, media: { type: "image", src: "assets/cards/environment/02-blockout.png", label: "Blockout screenshot", size: "1600 × 900" } },
-      { title: "Paintover", text: "Lighting and mood on top.", placeholder: true, media: { type: "image", src: "assets/cards/environment/03-paintover.png", label: "Paintover", size: "1600 × 900" } },
-      { title: "Lighting test", text: "A short clip.", placeholder: true, media: { type: "video", src: "assets/cards/environment/04-lighting.mp4", label: "Short clip", size: "1280 × 720 · .mp4" } },
+      { title: "Cloud Temple model", media: { type: "image", src: "assets/cards/environment/01-cloud-temple.webp", label: "Cloud Temple model" } },
+      { title: "Cloud Temple interior", media: { type: "image", src: "assets/cards/environment/02-temple-interior.webp", label: "Cloud Temple interior" } },
+      { title: "Village models", media: { type: "image", src: "assets/cards/environment/03-village.webp", label: "Village models" } },
     ],
-    final: { title: "Flythrough", text: "The finished area in motion.", placeholder: true, media: { type: "video", src: "assets/cards/environment/final.mp4", label: "Final video", size: "1920 × 1080 · .mp4" } },
+    final: { title: "In game", text: "", media: { type: "image", src: "assets/cards/environment/final.png", label: "Village in game", size: "1920 × 1080" } },
   },
 
   {
@@ -263,11 +268,11 @@ const ART_CARDS = [
     face: "",
     blurb: "The Trinkets of Cloudbreak",
     stages: [
-      { title: "Sketches", text: "Ideas for what you can find.", placeholder: true, media: { type: "image", src: "assets/cards/items/01-sketches.png", label: "Item sketches", size: "1600 × 1000" } },
-      { title: "Callouts", text: "How they work.", placeholder: true, media: { type: "image", src: "assets/cards/items/02-callouts.png", label: "Callout sheet", size: "1600 × 1000" } },
-      { title: "Icons", text: "How they look in the inventory.", placeholder: true, media: { type: "image", src: "assets/cards/items/03-icons.png", label: "Icon sheet", size: "1200 × 1200" } },
+      { title: "The Music Box", media: { type: "image", src: "assets/cards/items/01-music-box.gif", label: "Music Box gif" } },
+      { title: "Turret", media: { type: "image", src: "assets/cards/items/02-turret.webp", label: "Turret model" } },
+      { title: "Player sword", media: { type: "image", src: "assets/cards/items/03-sword.webp", label: "Player sword" } },
     ],
-    final: { title: "Item sheet", text: "", placeholder: true, media: { type: "image", src: "assets/cards/items/final.png", label: "Final item sheet", size: "1920 × 1080" } },
+    final: { title: "The Cloudbreaker", text: "", media: { type: "image", src: "assets/cards/items/final.webp", label: "Cloudbreaker" } },
   },
 
   {

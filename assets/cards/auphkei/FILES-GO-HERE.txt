@@ -5,8 +5,7 @@ PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
   card.png              Auphkei card art (inside the frame) · portrait ~600×760
-  01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-  02-sketch.png         Step 2: Sketch · 1200 × 1200
-  03-attacks.gif        Step 3: Attack ideas · 1280 × 720 · .gif
-  04-colour.png         Step 4: Colour · 1200 × 1200
-  final.mp4             Final: Boss fight · 1920 × 1080 · .mp4
+  01-model.webp         Step 1: Model · 
+  02-texture.webp       Step 2: Texture · 
+  03-rig.webp           Step 3: Rig · 
+  final.png             Final: Auphkei in game · 1920 × 1080

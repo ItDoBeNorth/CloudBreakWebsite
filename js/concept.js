@@ -18,21 +18,28 @@
 
   function itemHTML(it, i) {
     const style = "--span:" + (it.width || 4) +
+      (it.start ? ";--start:" + it.start : "") +
       ";--tilt:" + (it.tilt != null ? it.tilt : TILTS[i % TILTS.length]) + "deg" +
       ";--nudge:" + (it.nudge != null ? it.nudge : NUDGES[i % NUDGES.length]) + "px";
     // Pin spots: top of the card, and the bottom (used when the string runs to a card below)
     const anchors = '<span class="anchor"></span><span class="anchor anchor--out"></span>';
+    // Optional sticker stuck on a corner of the card
+    const st = it.sticker;
+    const sticker = st && st.src
+      ? '<img class="sticker sticker--' + esc(st.corner || "top-right") + '" src="' + esc(st.src) + '" alt="" data-hide-missing' +
+        ' style="--size:' + (st.size || 72) + "px;--st-tilt:" + (st.tilt != null ? st.tilt : 12) + 'deg">'
+      : "";
 
     if (it.type === "note") {
       return '<article class="board__item" data-id="' + esc(it.id) + '" style="' + style + '">' +
-        '<div class="note">' + anchors +
+        '<div class="note">' + anchors + sticker +
           (it.title ? '<h3 class="ui">' + esc(it.title) + "</h3>" : "") +
           "<p>" + tag(it.placeholder) + esc(it.text || "") + "</p>" +
         "</div></article>";
     }
     // Anything else is a pinned picture: image, gif, video, YouTube or 3D model
     return '<figure class="board__item" data-id="' + esc(it.id) + '" style="' + style + '">' +
-      '<div class="polaroid">' + anchors +
+      '<div class="polaroid">' + anchors + sticker +
         '<div class="polaroid__media"' + (it.ratio ? ' style="aspect-ratio:' + esc(it.ratio) + '"' : "") + ">" + media(it.media, { title: it.caption, caption: it.caption }) + "</div>" +
         (it.caption ? "<figcaption>" + tag(it.placeholder) + esc(it.caption) + "</figcaption>" : "") +
       "</div></figure>";

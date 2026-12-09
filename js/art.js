@@ -117,14 +117,14 @@
     const stages = c.stages || [];
     processEl.innerHTML = stages.length
       ? stages.map((s, i) =>
-          '<article class="board__item stage" data-id="s' + i + '" style="--tilt:' + (i % 2 ? 0.8 : -0.8) + 'deg">' +
+          '<article class="board__item stage' + (s.text || s.placeholder ? "" : " stage--bare") + '" data-id="s' + i + '" style="--tilt:' + (i % 2 ? 0.8 : -0.8) + 'deg">' +
             '<div class="stage__card"><span class="anchor"></span>' +
               (i < stages.length - 1 ? '<span class="anchor anchor--out"></span>' : "") +
               '<div class="stage__media">' + media(s.media, { title: s.title, caption: s.text }) + "</div>" +
               "<div>" +
                 '<p class="stage__step ui">Step ' + pad(i + 1) + "</p>" +
                 '<h3 class="ui">' + esc(s.title || "") + "</h3>" +
-                "<p>" + tag(s.placeholder) + esc(s.text || "") + "</p>" +
+                (s.text ? "<p>" + tag(s.placeholder) + esc(s.text) + "</p>" : "") +
               "</div>" +
             "</div>" +
           "</article>"

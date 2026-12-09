@@ -4,9 +4,11 @@ Save a file here with one of these exact names and it replaces its
 PLACEHOLDER box on the site. Names are case-sensitive.
 Different file type (e.g. .jpg instead of .png)? Change the path in js/content.js.
 
-  card.png              Charyx card art (inside the frame) · portrait ~600×760
-  01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-  02-sketch.png         Step 2: Sketch · 1200 × 1200
-  03-turnaround.gif     Step 3: Turnaround · 1000 × 1000 · .gif
-  04-colour.png         Step 4: Colour · 1200 × 1200
-  final.glb             Final: Final model · .glb file
+  card.webp             Charyx card art (inside the frame) · portrait ~600×760
+  01-concept.webp       Step 1: Concept · 
+  02-sculpt.webp        Step 2: Sculpt · 
+  03-retopo.webp        Step 3: Retopology · 
+  04-animation.gif      Step 4: Animation · 
+  05-uvs.webp           Step 5: UVs · 
+  06-texture.webp       Step 6: Texture · 
+  final.webp            Final: Charyx in game · 

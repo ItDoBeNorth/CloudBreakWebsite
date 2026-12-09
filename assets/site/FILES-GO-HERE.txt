@@ -8,5 +8,5 @@ Different file type (e.g. .jpg instead of .png)? Change the path in js/content.j
   hero-poster.jpg       Still frame shown while the video loads
   trailer.mp4           Trailer video (opens from the Watch trailer button)
   trailer-thumb.jpg     Trailer thumbnail · 16:9
-  home-card-1.png       Tilted card 1 on the home page · 600 × 840
-  home-card-2.png       Tilted card 2 on the home page · 600 × 840
+  home-card-2.webp      Tilted card 1 on the home page · 
+  home-card-1.webp      Tilted card 2 on the home page · 

@@ -353,6 +353,8 @@ Open the live link and go through this list:
 - **When changes show up:** every commit republishes the site in about a minute. Hard-refresh if you still see the old version.
 - **Big files:** GitHub's website takes files up to **25 MB**. For bigger files, up to 100 MB, use [GitHub Desktop](https://desktop.github.com). Better still, put long videos on YouTube.
 
+> **After uploading changes, the live site still looks old?** Browsers keep copies of the site's files for a few minutes. Hard-refresh (Ctrl + F5 on Windows, Cmd + Shift + R on Mac) or open the page in a private window. The HTML pages ask for `style.css?v=12`, `content.js?v=12` and so on. If you edit those files and want everyone to get the new copy straight away, raise that number by one in all six HTML pages.
+
 ### 6. Letting other people edit
 
 - **Collaborators:** go to **Settings → Collaborators → Add people** and invite them by username. They can edit and upload directly.
@@ -378,7 +380,7 @@ Double-clicking `index.html` also opens the site. In that mode, though, each pag
 
 ## Checklist: every file the site is waiting for
 
-Save a file with one of these names into its folder and it replaces that placeholder. (The music, the poster and the Golem card are all in already.)
+Save a file with one of these names into its folder and it replaces that placeholder. Already in: music, poster, concept board, Charyx, Vaya, the Golem, Auphkei steps, home cards. (Some names below already exist; the list shows every file a folder uses.)
 
 **`assets/site/`**
 
@@ -387,71 +389,38 @@ hero.mp4              Home page background video (loops, no sound) · 1920×1080
 hero-poster.jpg       Still frame shown while the video loads
 trailer.mp4           Trailer video (opens from the Watch trailer button)
 trailer-thumb.jpg     Trailer thumbnail · 16:9
-home-card-1.png       Tilted card 1 on the home page · 600 × 840
-home-card-2.png       Tilted card 2 on the home page · 600 × 840
-```
-
-**`assets/concept/`**
-
-```
-world.webp            Concept board "The idea": World concept art · 
-vaya.png              Concept board "The idea": Vaya · 1000 × 1000
-map.png               Concept board "The idea": Map or layout sketch · 1400 × 900
-auphkei.png           Concept board "The idea": Auphkei · 1000 × 1000
-```
-
-**`assets/cards/charyx/`**
-
-```
-card.png              Charyx card art (inside the frame) · portrait ~600×760
-01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-02-sketch.png         Step 2: Sketch · 1200 × 1200
-03-turnaround.gif     Step 3: Turnaround · 1000 × 1000 · .gif
-04-colour.png         Step 4: Colour · 1200 × 1200
-final.glb             Final: Final model · .glb file
-```
-
-**`assets/cards/vaya/`**
-
-```
-card.png              Vaya card art (inside the frame) · portrait ~600×760
-01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-02-sketch.png         Step 2: Sketch · 1200 × 1200
-03-turnaround.gif     Step 3: Turnaround · 1000 × 1000 · .gif
-04-colour.png         Step 4: Colour · 1200 × 1200
-final.glb             Final: Final model · .glb file
+home-card-1.webp      Tilted card 1 on the home page · 
+home-card-2.webp      Tilted card 2 on the home page · 
 ```
 
 **`assets/cards/auphkei/`**
 
 ```
 card.png              Auphkei card art (inside the frame) · portrait ~600×760
-01-thumbnails.png     Step 1: Thumbnails · 1600 × 1000
-02-sketch.png         Step 2: Sketch · 1200 × 1200
-03-attacks.gif        Step 3: Attack ideas · 1280 × 720 · .gif
-04-colour.png         Step 4: Colour · 1200 × 1200
-final.mp4             Final: Boss fight · 1920 × 1080 · .mp4
+01-model.webp         Step 1: Model · 
+02-texture.webp       Step 2: Texture · 
+03-rig.webp           Step 3: Rig · 
+final.png             Final: Auphkei in game · 1920 × 1080
 ```
 
 **`assets/cards/environment/`**
 
 ```
 card.png              The Environment card art (inside the frame) · portrait ~600×760
-01-reference.png      Step 1: Reference · 1600 × 1000
-02-blockout.png       Step 2: Blockout · 1600 × 900
-03-paintover.png      Step 3: Paintover · 1600 × 900
-04-lighting.mp4       Step 4: Lighting test · 1280 × 720 · .mp4
-final.mp4             Final: Flythrough · 1920 × 1080 · .mp4
+01-cloud-temple.png   Step 1: Cloud Temple model · 
+02-temple-interior.pngStep 2: Cloud Temple interior · 
+03-village.png        Step 3: Village models · 
+final.png             Final: In game · 1920 × 1080
 ```
 
 **`assets/cards/items/`**
 
 ```
 card.png              The Items card art (inside the frame) · portrait ~600×760
-01-sketches.png       Step 1: Sketches · 1600 × 1000
-02-callouts.png       Step 2: Callouts · 1600 × 1000
-03-icons.png          Step 3: Icons · 1200 × 1200
-final.png             Final: Item sheet · 1920 × 1080
+01-music-box.gif      Step 1: The Music Box · 
+02-turret.png         Step 2: Turret · 
+03-sword.png          Step 3: Player sword · 
+final.png             Final: The Cloudbreaker · 
 ```
 
 **`assets/cards/visuals/`**
